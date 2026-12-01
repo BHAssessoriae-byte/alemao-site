@@ -149,7 +149,7 @@ function fatos(produtos) {
     `CATÁLOGO: ${CFG.catalogoSite} (PDF: ${CFG.catalogoPdf})`,
     'NÚMEROS: mais de 500 máquinas vendidas e mais de 300 clientes ativos.',
     'DETALHES: a A2 tem controlador de velocidade. A A3 é a máquina compacta.',
-    ...(promoAtiva() ? [`PROMOÇÃO: ${PROMO.nome} até ${PROMO.fim.split('-').reverse().join('/')}: ${PROMO.pixDesconto}% de desconto no Pix em todo o catálogo ou ${PROMO.parcelas}x sem juros no valor normal. Preço no Pix = preço normal menos ${PROMO.pixDesconto}%.`] : []),
+    ...(promoAtiva() ? [`PROMOÇÃO: ${PROMO.nome} até ${PROMO.fim.split('-').reverse().join('/')}: ${PROMO.pixDesconto}% de desconto no Pix em todo o catálogo (máquinas, equipamentos e peças) ou ${PROMO.parcelas}x sem juros no valor normal SÓ nas máquinas (equipamentos e peças não parcelam em ${PROMO.parcelas}x). Preço no Pix = preço normal menos ${PROMO.pixDesconto}%.`] : []),
     'MÁQUINAS:', ...produtos.filter((p) => p.tipo === 'maquina').map(linha),
     'EQUIPAMENTOS:', ...produtos.filter((p) => p.tipo === 'equipamento').map(linha),
     'PEÇAS:', ...produtos.filter((p) => p.tipo === 'peca').map(linha),
@@ -276,7 +276,7 @@ for (const entry of corpo.entry || []) {
           // confirmado 24/11: Pix ou link de pagamento, enviado por vendas/financeiro logo após o pedido
           await carregaProdutos();
           envia(phoneId, botoes(de, '💳 O pagamento é por *Pix* ou *link de pagamento*.\nAssim que você escolhe a máquina, nosso setor de vendas e financeiro te envia o pagamento por aqui.' +
-            (promoAtiva() ? `\n\n🎈 *${PROMO.nome}* (até ${PROMO.fim.split('-').reverse().join('/')}): *${PROMO.pixDesconto}% de desconto no Pix* ou *${PROMO.parcelas}x sem juros* no valor normal.` : ''),
+            (promoAtiva() ? `\n\n🎈 *${PROMO.nome}* (até ${PROMO.fim.split('-').reverse().join('/')}): *${PROMO.pixDesconto}% de desconto no Pix* em todo o catálogo ou *${PROMO.parcelas}x sem juros* nas máquinas, no valor normal.` : ''),
             [['menu_maquinas', 'Escolher máquina'], ['menu_vendedor', 'Falar c/ vendedor']]));
         } else if (id === 'faq_frete') {
           // confirmado 24/11: frete calculado pelo financeiro (valor e prazo nunca pelo robô)

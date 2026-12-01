@@ -234,7 +234,7 @@
     const obs = f.obs.value.trim();
     const l = [T.orc, ""];
     l.push(p ? `*${T[p.tipo] || T.peca}:* ${p.nome} (${p.preco})` : `*${T.maquina}:* ${T.naoSei}`);
-    if (p && p.pix && T.promoMsg && document.documentElement.classList.contains("promo")) l.push(fmt(T.promoMsg, { pix: p.pix, n: T.parcelas }));
+    if (p && p.pix && T.promoMsg && document.documentElement.classList.contains("promo")) l.push(fmt(p.tipo === "maquina" ? T.promoMsg : T.promoMsgPix, { pix: p.pix, n: T.parcelas }));
     if (p && p.cores.length > 1 && cor) l.push(`*${T.cor}:* ${corNome(cor)}`);
     l.push(`*${T.nome}:* ${nome}`, `*${T.cidade}:* ${cidade}`);
     if (uso) l.push(`*${T.uso}:* ${uso}`);

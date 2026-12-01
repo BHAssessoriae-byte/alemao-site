@@ -1641,10 +1641,6 @@
    "or 12 interest-free installments",
    "o 12 cuotas sin interés"
   ],
-  "Vale para todo o catálogo: máquinas, equipamentos e peças. O parcelamento em 12x é no valor normal, sem juros.": [
-   "Valid for the whole catalog: machines, tools and parts. The 12 installments are at the regular price, with no interest. Pix is a Brazilian instant payment.",
-   "Vale para todo el catálogo: máquinas, herramientas y repuestos. Las 12 cuotas son al precio normal, sin interés. Pix es un pago instantáneo de Brasil."
-  ],
   "Válida até {{PROMO_FIM}}": [
    "Valid until {{PROMO_FIM}}",
    "Válida hasta el {{PROMO_FIM}}"
@@ -1656,10 +1652,6 @@
   "12x sem juros": [
    "12 interest-free installments",
    "12 cuotas sin interés"
-  ],
-  "Promoção de Fim de Ano: 10% de desconto no Pix ou 12x sem juros no valor normal, até {{PROMO_FIM}}.": [
-   "Year-End Sale: 10% off via Pix or 12 interest-free installments at the regular price, until {{PROMO_FIM}}.",
-   "Promoción de Fin de Año: 10% de descuento con Pix o 12 cuotas sin interés al precio normal, hasta el {{PROMO_FIM}}."
   ],
   "Olá! Vi a Promoção de Fim de Ano no site e quero aproveitar.": [
    "Hello! I saw the Year-End Sale on the website and I'd like to take advantage of it.",
@@ -1673,10 +1665,6 @@
    "or {n}x {valor} interest-free",
    "o {n} cuotas de {valor} sin interés"
   ],
-  "ou {n}x de {valor}": [
-   "or {n}x {valor}",
-   "o {n} cuotas de {valor}"
-  ],
   "Promoção de Fim de Ano: 10% de desconto no Pix ou 12x sem juros no valor normal": [
    "Year-End Sale: 10% off via Pix or 12 interest-free installments at the regular price",
    "Promoción de Fin de Año: 10% de descuento con Pix o 12 cuotas sin interés al precio normal"
@@ -1685,13 +1673,29 @@
    "or",
    "o"
   ],
-  "no valor normal, em todo o catálogo. Válida até {{PROMO_FIM}}.": [
-   "at the regular price, on the whole catalog. Valid until {{PROMO_FIM}}.",
-   "al precio normal, en todo el catálogo. Válida hasta el {{PROMO_FIM}}."
+  "Promoção de Fim de Ano: {pix} no Pix": [
+   "Year-End Sale: {pix} via Pix",
+   "Promoción de Fin de Año: {pix} con Pix"
   ],
-  "Promoção de Fim de Ano: 10% de desconto no Pix ou 12x sem juros no valor normal, de {inicio} a {fim}.": [
-   "Year-End Sale: 10% off via Pix or 12 interest-free installments at the regular price, from {inicio} to {fim}.",
-   "Promoción de Fin de Año: 10% de descuento con Pix o 12 cuotas sin interés al precio normal, del {inicio} al {fim}."
+  "Promoção de Fim de Ano: 10% de desconto no Pix em todo o catálogo ou 12x sem juros nas máquinas, no valor normal, de {inicio} a {fim}.": [
+   "Year-End Sale: 10% off via Pix on the whole catalog or 12 interest-free installments on machines, at the regular price, from {inicio} to {fim}.",
+   "Promoción de Fin de Año: 10% de descuento con Pix en todo el catálogo o 12 cuotas sin interés en las máquinas, al precio normal, del {inicio} al {fim}."
+  ],
+  "O desconto de 10% no Pix vale para todo o catálogo: máquinas, equipamentos e peças. As máquinas também podem ser parceladas em 12x sem juros, no valor normal.": [
+   "The 10% Pix discount applies to the whole catalog: machines, tools and parts. Machines can also be paid in 12 interest-free installments at the regular price. Pix is a Brazilian instant payment.",
+   "El 10% de descuento con Pix vale para todo el catálogo: máquinas, herramientas y repuestos. Las máquinas también se pueden pagar en 12 cuotas sin interés, al precio normal. Pix es un pago instantáneo de Brasil."
+  ],
+  "Promoção de Fim de Ano: 10% de desconto no Pix em todo o catálogo ou 12x sem juros nas máquinas, no valor normal, até {{PROMO_FIM}}.": [
+   "Year-End Sale: 10% off via Pix on the whole catalog or 12 interest-free installments on machines, at the regular price, until {{PROMO_FIM}}.",
+   "Promoción de Fin de Año: 10% de descuento con Pix en todo el catálogo o 12 cuotas sin interés en las máquinas, al precio normal, hasta el {{PROMO_FIM}}."
+  ],
+  "em todo o catálogo ou": [
+   "on the whole catalog or",
+   "en todo el catálogo o"
+  ],
+  "nas máquinas, no valor normal. Válida até {{PROMO_FIM}}.": [
+   "on machines, at the regular price. Valid until {{PROMO_FIM}}.",
+   "en las máquinas, al precio normal. Válida hasta el {{PROMO_FIM}}."
   ]
  }
 }

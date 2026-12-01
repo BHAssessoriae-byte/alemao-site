@@ -32,8 +32,8 @@ const logo = achatar(path.join(raiz, "public/links/img/logo-alemao.webp"), "logo
 function htmlDe(lang) {
 const t = I.tradutor(lang), brl = I.brlDe(lang), C = I.configDe(C0, lang);
 const dataBR = d => { const [a, b, c] = d.split("-"); return lang === "en" ? `${b}/${c}/${a}` : `${c}/${b}/${a}`; };
-const promoP = v => !PR ? "" : `<div class="ppix"><b>${brl(cent(v * (1 - PR.pixDesconto / 100)))}</b> ${t("no Pix")}</div><div class="pparc">${fmt(t("ou {n}x de {valor} sem juros"), { n: PR.parcelas, valor: brl(cent(v / PR.parcelas)) })}</div>`;
-const promoTxt = !PR ? "" : fmt(t("Promoção de Fim de Ano: 10% de desconto no Pix ou 12x sem juros no valor normal, de {inicio} a {fim}."), { inicio: dataBR(PR.inicio), fim: dataBR(PR.fim) });
+const promoP = (v, maquina) => !PR ? "" : `<div class="ppix"><b>${brl(cent(v * (1 - PR.pixDesconto / 100)))}</b> ${t("no Pix")}</div>` + (maquina ? `<div class="pparc">${fmt(t("ou {n}x de {valor} sem juros"), { n: PR.parcelas, valor: brl(cent(v / PR.parcelas)) })}</div>` : "");
+const promoTxt = !PR ? "" : fmt(t("Promoção de Fim de Ano: 10% de desconto no Pix em todo o catálogo ou 12x sem juros nas máquinas, no valor normal, de {inicio} a {fim}."), { inicio: dataBR(PR.inicio), fim: dataBR(PR.fim) });
 const msg = p => fmt(t(p.tipo === "maquina" ? "Olá! Vi no catálogo em PDF e tenho interesse na *{nome}* ({preco})."
   : p.tipo === "equipamento" ? "Olá! Vi no catálogo em PDF e quero o equipamento *{nome}* ({preco})." : "Olá! Vi no catálogo em PDF e quero a peça *{nome}* ({preco})."),
   { nome: t(p.nome), preco: brl(p.preco) });
@@ -47,7 +47,7 @@ const card = p => `
       ${p.servePara ? `<div class="serve">${t("Serve para:")} <b>${t(p.servePara)}</b></div>` : ""}
       ${p.medidas ? `<div class="med">${t("Altura")} ${p.medidas.altura} · ${t("Largura")} ${p.medidas.largura} · ${t("Comprimento")} ${p.medidas.comprimento}</div>` : ""}
       ${p.variantes ? `<div class="med">${p.variantes.map(v => `${t(v.nome)}: ${brl(v.preco)}`).join(" · ")}</div>` : ""}
-      <div class="preco">${brl(p.preco)}</div>${promoP(p.preco)}
+      <div class="preco">${brl(p.preco)}</div>${promoP(p.preco, p.tipo === "maquina")}
       <span class="pedir">${t("Pedir no WhatsApp")} →</span>
     </div>
   </a>`;

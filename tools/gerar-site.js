@@ -98,8 +98,9 @@ function gerarIdioma(lang) {
     const v = pega(k); if (v == null) throw new Error("config.json sem o campo " + k);
     const t2 = String(v); return cap ? t2.charAt(0).toUpperCase() + t2.slice(1) : t2;
   });
-  const promoPreco = (v, curto) => !PR ? "" : `<span class="pr-pix so-promo"><b>${brl(precoPix(v))}</b> ${t("no Pix")}</span>` +
-    `<span class="pr-parc so-promo">${fmt(t(curto ? "ou {n}x de {valor}" : "ou {n}x de {valor} sem juros"), { n: PR.parcelas, valor: brl(parcela(v)) })}</span>`;
+  // 10% no Pix vale para tudo; 12x sem juros só para máquinas (Bruno, 30/11/2026)
+  const promoPreco = (v, maquina) => !PR ? "" : `<span class="pr-pix so-promo"><b>${brl(precoPix(v))}</b> ${t("no Pix")}</span>` +
+    (maquina ? `<span class="pr-parc so-promo">${fmt(t("ou {n}x de {valor} sem juros"), { n: PR.parcelas, valor: brl(parcela(v)) })}</span>` : "");
   const med = p => p.medidas ? `${p.medidas.altura} × ${p.medidas.largura} × ${p.medidas.comprimento} ${t("(A × L × C)")}` : "";
   // modelo: traduz textos e atributos, depois põe idioma, seletor, hreflang, CSS/JS do seletor
   const modelo = (arq, pagina) => {
@@ -139,7 +140,7 @@ function gerarIdioma(lang) {
           ${p.medidas ? `<div class="maq__med"><span>${t("Altura")} <b>${p.medidas.altura}</b></span><span>${t("Largura")} <b>${p.medidas.largura}</b></span><span>${t("Compr.")} <b>${p.medidas.comprimento}</b></span></div>` : ""}
           ${coresHtml}
           <div class="maq__rodape">
-            <div class="preco"><small>${t("Preço")}</small>${brl(p.preco)}${promoPreco(p.preco)}</div>
+            <div class="preco"><small>${t("Preço")}</small>${brl(p.preco)}${promoPreco(p.preco, true)}</div>
             <button class="btn btn--peq" type="button" data-orc="${p.id}">${t("Orçamento")}</button>
           </div>
         </div>
@@ -160,7 +161,7 @@ function gerarIdioma(lang) {
           ${p.servePara ? `<div class="serve">${t("Serve para:")} <b>${esc(t(p.servePara))}</b></div>` : ""}
           ${p.variantes ? `<div class="var">${p.variantes.map(v => `${esc(t(v.nome))}: ${brl(v.preco)}`).join(" · ")}</div>` : ""}
           ${coresPeca(p)}
-          <div class="preco">${p.variantes ? `<small>${t("a partir de")}</small>` : ""}${brl(p.preco)}${promoPreco(p.preco, true)}</div>
+          <div class="preco">${p.variantes ? `<small>${t("a partir de")}</small>` : ""}${brl(p.preco)}${promoPreco(p.preco, false)}</div>
           <span class="peca__tipo">${t(p.tipo === "equipamento" ? "Equipamento" : "Peça")}</span>
           <a class="peca__pedir" href="${wa(msgPeca(p, p.cores && p.cores[0].nome))}" target="_blank" rel="noopener" aria-label="${esc(fmt(t("Pedir {nome} no WhatsApp"), { nome: t(p.nome) }))}">${t("Pedir")} ${ICO.seta}</a>
         </div>
@@ -189,7 +190,7 @@ function gerarIdioma(lang) {
   // ---- Dados para o JS
   const dados = {
     whatsapp: WA, idioma: lang,
-    t: { ...tObj(UI_SITE, t), ...(PR ? { promoMsg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"), parcelas: PR.parcelas } : {}), cores: { Laranja: t("Laranja"), Verde: t("Verde"), "Tanto faz": t("Tanto faz") } },
+    t: { ...tObj(UI_SITE, t), ...(PR ? { promoMsg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"), promoMsgPix: t("Promoção de Fim de Ano: {pix} no Pix"), parcelas: PR.parcelas } : {}), cores: { Laranja: t("Laranja"), Verde: t("Verde"), "Tanto faz": t("Tanto faz") } },
     produtos: Object.fromEntries(D.produtos.map(p => [p.id, {
       nome: t(p.nome), preco: brl(p.preco), tipo: p.tipo,
       ...(PR ? { pix: brl(precoPix(p.preco)) } : {}),
@@ -267,7 +268,7 @@ function gerarIdioma(lang) {
   // ---- Catálogo online (os produtos traduzidos vão num JSON por idioma)
   let srcCat = "/catalogo/produtos.json";
   if (lang !== "pt") { srcCat = `/catalogo/i18n/produtos.${lang}.json`; salvaJSON("public" + srcCat, produtosEm(t)); }
-  const uiCat = { ...tObj(UI_CAT, t), idioma: lang, ...(PR ? { promo: { pix: PR.pixDesconto, parcelas: PR.parcelas, noPix: t("no Pix"), parc: t("ou {n}x de {valor} sem juros"), msg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal") } } : {}) };
+  const uiCat = { ...tObj(UI_CAT, t), idioma: lang, ...(PR ? { promo: { pix: PR.pixDesconto, parcelas: PR.parcelas, noPix: t("no Pix"), parc: t("ou {n}x de {valor} sem juros"), msg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"), msgPix: t("Promoção de Fim de Ano: {pix} no Pix") } } : {}) };
   saidas.push(salvar("/catalogo/", modelo("src/catalogo.html", "/catalogo/").replace(/{{PROMO_FIM}}/g, PR ? dataFim(lang) : "").replace("{{DADOS_SRC}}", srcCat)
     .replace("{{UI}}", JSON.stringify(uiCat).replace(/</g, "\\u003c")).replace(/{{VERSAO}}/g, versao)));
 
