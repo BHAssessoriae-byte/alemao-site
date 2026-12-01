@@ -42,14 +42,13 @@
   }
   if (document.body) baloes(); else document.addEventListener("DOMContentLoaded", baloes);
 
-  // Vídeo da promoção (.pv): começa sozinho e sem som; X fecha (some até fechar o navegador);
+  // Vídeo da promoção (.pv): começa sozinho e sem som; X fecha (volta na próxima vez que a pessoa abrir o site);
   // toque no vídeo ou no botão liga/desliga o som; barra embaixo mostra o andamento e o que já carregou.
   function videos() {
     var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var fechado = false; try { fechado = sessionStorage.getItem("pv-fechado") === "1"; } catch (e) {}
+    try { sessionStorage.removeItem("pv-fechado"); } catch (e) {}   // versão anterior lembrava o X; agora o vídeo volta sempre
     [].forEach.call(document.querySelectorAll(".pv"), function (box) {
       var v = box.querySelector("video"); if (!v) return;
-      if (box.classList.contains("pv--flutua") && fechado) { box.remove(); return; }
       v.muted = true; v.setAttribute("muted", ""); v.src = v.getAttribute("data-src");
       var som = box.querySelector(".pv__som"), barra = box.querySelector(".pv__barra i"), buf = box.querySelector(".pv__barra b");
       function rotulo() {
@@ -74,7 +73,6 @@
       var x = box.querySelector(".pv__fechar");
       if (x) x.addEventListener("click", function () {
         v.pause(); box.classList.remove("pv--vis");
-        try { sessionStorage.setItem("pv-fechado", "1"); } catch (e) {}
         setTimeout(function () { box.remove(); }, 400);
       });
       rotulo();
