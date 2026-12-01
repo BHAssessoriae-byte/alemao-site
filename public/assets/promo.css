@@ -67,3 +67,32 @@ html[data-tema=verde] .promo-sec{background:radial-gradient(60% 80% at 18% 50%,r
 html.promo .sem-promo{display:none!important}
 html.promo .maq__rodape{flex-wrap:wrap;row-gap:12px}
 html.promo .maq__rodape .btn{margin-left:auto}
+
+/* ---------- vídeo da promoção (.pv) ---------- */
+.pv{position:relative;overflow:hidden;border-radius:14px;background:#000;aspect-ratio:9/16;
+  box-shadow:0 0 0 1px var(--laranja,#F36C10),0 22px 50px -18px rgba(0,0,0,.85)}
+.pv video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.pv__barra{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18)}
+.pv__barra b,.pv__barra i{position:absolute;inset:0;transform:scaleX(0);transform-origin:0 50%}
+.pv__barra b{background:rgba(255,255,255,.35)}
+.pv__barra i{background:var(--laranja,#F36C10)}
+.pv__som,.pv__fechar{position:absolute;z-index:2;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;
+  background:rgba(0,0,0,.62);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pv__som{left:10px;bottom:14px}
+.pv__fechar{right:8px;top:8px}
+.pv__som svg,.pv__fechar svg{width:18px;height:18px}
+.pv__som .on{display:none}.pv--som .pv__som .on{display:block}.pv--som .pv__som .off{display:none}
+.pv__dica{position:absolute;left:50px;bottom:19px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;
+  font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.02em;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.pv--som .pv__dica{opacity:0}
+.pv--carregando::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.25);border-top-color:var(--laranja,#F36C10);animation:pv-gira .8s linear infinite}
+@keyframes pv-gira{to{transform:rotate(360deg)}}
+/* flutuando no site (canto inferior esquerdo; o WhatsApp fica à direita) */
+.pv--flutua{position:fixed;left:18px;bottom:18px;z-index:85;width:210px;opacity:0;transform:translateY(30px) scale(.92);
+  transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pv--flutua.pv--vis{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:760px){.pv--flutua{width:136px;left:12px;bottom:12px;border-radius:12px}
+  .pv--flutua .pv__som,.pv--flutua .pv__fechar{width:30px;height:30px}.pv--flutua .pv__dica{display:none}}
+/* no topo do link na bio */
+.pv--bio{width:min(100%,360px,calc(68vh * 9 / 16));margin:18px auto 0}

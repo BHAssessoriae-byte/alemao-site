@@ -37,7 +37,7 @@ function tradutor(lang) {
 }
 
 // Traduz um modelo HTML: textos entre tags e alguns atributos. Não mexe em <script>, <style> e comentários.
-const ATRIBUTOS = new Set(["alt", "title", "aria-label", "placeholder", "label", "data-nome", "data-preco", "data-wa", "data-titulo"]);
+const ATRIBUTOS = new Set(["alt", "title", "aria-label", "placeholder", "label", "data-nome", "data-preco", "data-wa", "data-titulo", "data-ligar", "data-desligar"]);
 const META = /\b(name|property)="(description|og:title|og:description|og:site_name)"/;
 function traduzTag(tag, t) {
   if (/^<!--|^<(script|style)\b/i.test(tag) || /^{{/.test(tag)) return tag;

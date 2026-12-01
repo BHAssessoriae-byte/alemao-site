@@ -1696,6 +1696,22 @@
   "nas máquinas, no valor normal. Válida até {{PROMO_FIM}}.": [
    "on machines, at the regular price. Valid until {{PROMO_FIM}}.",
    "en las máquinas, al precio normal. Válida hasta el {{PROMO_FIM}}."
+  ],
+  "Ativar som": [
+   "Turn sound on",
+   "Activar sonido"
+  ],
+  "Desativar som": [
+   "Turn sound off",
+   "Desactivar sonido"
+  ],
+  "Toque para ouvir": [
+   "Tap to listen",
+   "Toca para escuchar"
+  ],
+  "Vídeo da Promoção de Fim de Ano da Alemão": [
+   "Alemão Year-End Sale video",
+   "Video de la Promoción de Fin de Año de Alemão"
   ]
  }
 }

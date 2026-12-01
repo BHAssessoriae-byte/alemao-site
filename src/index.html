@@ -458,5 +458,14 @@
 
 <script type="application/json" id="dados">{{DADOS}}</script>
 <script src="/assets/site.js?v={{VERSAO}}" defer></script>
+
+<!-- VÍDEO DA PROMOÇÃO flutuando (só nas datas da promoção; X fecha) -->
+<div class="pv pv--flutua so-promo">
+    <button class="pv__fechar" type="button" aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <video data-src="/assets/promo/video-promo.mp4" poster="/assets/promo/video-promo.jpg" muted playsinline loop preload="none" aria-label="Vídeo da Promoção de Fim de Ano da Alemão"></video>
+    <button class="pv__som" type="button" aria-label="Ativar som" data-ligar="Ativar som" data-desligar="Desativar som"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+    <span class="pv__dica">Toque para ouvir</span>
+    <div class="pv__barra" aria-hidden="true"><b></b><i></i></div>
+</div>
 </body>
 </html>

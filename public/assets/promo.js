@@ -41,4 +41,46 @@
     document.body.appendChild(box);
   }
   if (document.body) baloes(); else document.addEventListener("DOMContentLoaded", baloes);
+
+  // Vídeo da promoção (.pv): começa sozinho e sem som; X fecha (some até fechar o navegador);
+  // toque no vídeo ou no botão liga/desliga o som; barra embaixo mostra o andamento e o que já carregou.
+  function videos() {
+    var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fechado = false; try { fechado = sessionStorage.getItem("pv-fechado") === "1"; } catch (e) {}
+    [].forEach.call(document.querySelectorAll(".pv"), function (box) {
+      var v = box.querySelector("video"); if (!v) return;
+      if (box.classList.contains("pv--flutua") && fechado) { box.remove(); return; }
+      v.muted = true; v.setAttribute("muted", ""); v.src = v.getAttribute("data-src");
+      var som = box.querySelector(".pv__som"), barra = box.querySelector(".pv__barra i"), buf = box.querySelector(".pv__barra b");
+      function rotulo() {
+        box.classList.toggle("pv--som", !v.muted);
+        if (som) som.setAttribute("aria-label", v.muted ? som.getAttribute("data-ligar") : som.getAttribute("data-desligar"));
+      }
+      function alternaSom(ev) { if (ev) ev.stopPropagation(); if (v.paused) v.play(); v.muted = !v.muted; rotulo(); }
+      if (som) som.addEventListener("click", alternaSom);
+      v.addEventListener("click", function () { if (v.paused) { v.play(); } else alternaSom(); });
+      function anda() {
+        if (v.duration) {
+          if (barra) barra.style.transform = "scaleX(" + (v.currentTime / v.duration) + ")";
+          if (buf && v.buffered.length) buf.style.transform = "scaleX(" + (v.buffered.end(v.buffered.length - 1) / v.duration) + ")";
+        }
+        if (!v.paused) requestAnimationFrame(anda);
+      }
+      v.addEventListener("play", function () { box.classList.add("pv--tocando"); requestAnimationFrame(anda); });
+      v.addEventListener("pause", function () { box.classList.remove("pv--tocando"); });
+      v.addEventListener("progress", anda);
+      v.addEventListener("waiting", function () { box.classList.add("pv--carregando"); });
+      v.addEventListener("playing", function () { box.classList.remove("pv--carregando"); });
+      var x = box.querySelector(".pv__fechar");
+      if (x) x.addEventListener("click", function () {
+        v.pause(); box.classList.remove("pv--vis");
+        try { sessionStorage.setItem("pv-fechado", "1"); } catch (e) {}
+        setTimeout(function () { box.remove(); }, 400);
+      });
+      rotulo();
+      if (!calmo) { var t = v.play(); if (t && t.catch) t.catch(function () {}); }
+      setTimeout(function () { box.classList.add("pv--vis"); }, box.classList.contains("pv--flutua") ? 900 : 0);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", videos); else videos();
 })();
