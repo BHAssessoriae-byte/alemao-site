@@ -573,5 +573,13 @@
     }
    ]
   }
- ]
+ ],
+ "promo": {
+  "_leia": "Promoção de Fim de Ano: liga sozinha no início e desliga sozinha depois do fim (horário de Brasília). Mudou? Rode node tools/atualizar.js. Prévia antes da data: ?promo=1 no endereço.",
+  "nome": "Promoção de Fim de Ano",
+  "inicio": "2026-12-01",
+  "fim": "2026-12-31",
+  "pixDesconto": 10,
+  "parcelas": 12
+ }
 }

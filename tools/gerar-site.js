@@ -15,6 +15,7 @@ const C0 = JSON.parse(fs.readFileSync(path.join(raiz, "src/config.json"), "utf8"
 // o número e as redes do config.json valem para tudo: sincroniza os JSONs usados pelo catálogo e pelos vídeos
 const salvaJSON = (arq, obj) => { fs.mkdirSync(path.dirname(path.join(raiz, arq)), { recursive: true }); fs.writeFileSync(path.join(raiz, arq), JSON.stringify(obj, null, 1) + "\n"); };
 if (D.whatsapp !== C0.whatsapp) { D.whatsapp = C0.whatsapp; salvaJSON("public/catalogo/produtos.json", D); }
+if (JSON.stringify(D.promo) !== JSON.stringify(C0.promo)) { D.promo = C0.promo; salvaJSON("public/catalogo/produtos.json", D); }
 if (V.whatsapp !== C0.whatsapp || V.youtube !== C0.youtube) { V.whatsapp = C0.whatsapp; V.youtube = C0.youtube; salvaJSON("public/videos/videos.json", V); }
 
 const SITE = C0.site;
@@ -32,6 +33,12 @@ const corHex = { Laranja: "#F36C10", Verde: "#6CC72B" };
 const [y, m, d] = D.atualizado.split("-");
 const precoMinPeca = Math.min(...acess.map(p => p.preco));
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+// Promoção (config.json → promo): preço no Pix e parcelas. Aparece só nas datas da promoção (assets/promo.js).
+const PR = C0.promo || null;
+const centavos = v => Math.round(v * 100) / 100;
+const precoPix = v => centavos(v * (1 - PR.pixDesconto / 100));
+const parcela = v => centavos(v / PR.parcelas);
+const dataFim = lang => { const [a, b, c] = PR.fim.split("-"); return lang === "en" ? `${b}/${c}/${a}` : `${c}/${b}/${a}`; };
 
 const ICO = {
   wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6a11.8 11.8 0 0 0 5.6 1.4 11.8 11.8 0 0 0 8.4-20.2Z"/></svg>',
@@ -91,12 +98,16 @@ function gerarIdioma(lang) {
     const v = pega(k); if (v == null) throw new Error("config.json sem o campo " + k);
     const t2 = String(v); return cap ? t2.charAt(0).toUpperCase() + t2.slice(1) : t2;
   });
+  const promoPreco = (v, curto) => !PR ? "" : `<span class="pr-pix so-promo"><b>${brl(precoPix(v))}</b> ${t("no Pix")}</span>` +
+    `<span class="pr-parc so-promo">${fmt(t(curto ? "ou {n}x de {valor}" : "ou {n}x de {valor} sem juros"), { n: PR.parcelas, valor: brl(parcela(v)) })}</span>`;
   const med = p => p.medidas ? `${p.medidas.altura} × ${p.medidas.largura} × ${p.medidas.comprimento} ${t("(A × L × C)")}` : "";
   // modelo: traduz textos e atributos, depois põe idioma, seletor, hreflang, CSS/JS do seletor
   const modelo = (arq, pagina) => {
     let h = I.traduzirHtml(fs.readFileSync(path.join(raiz, arq), "utf8"), t);
-    h = h.replace('<html lang="pt-BR">', `<html lang="${L.html}">`)
-      .replace("</head>", `${I.hreflang(pagina, SITE)}\n<link rel="stylesheet" href="/assets/idioma.css?v=${versao}">\n</head>`)
+    const promoAttr = PR ? ` data-promo-inicio="${PR.inicio}" data-promo-fim="${PR.fim}"` : "";
+    const promoHead = PR ? `\n<link rel="stylesheet" href="/assets/promo.css?v=${versao}">\n<script src="/assets/promo.js?v=${versao}"></script>` : "";
+    h = h.replace('<html lang="pt-BR">', `<html lang="${L.html}"${promoAttr}>`)
+      .replace("</head>", `${I.hreflang(pagina, SITE)}\n<link rel="stylesheet" href="/assets/idioma.css?v=${versao}">${promoHead}\n</head>`)
       .replace("</body>", `<script src="/assets/idioma.js?v=${versao}" defer></script>\n</body>`)
       .replace("{{IDIOMAS}}", I.seletor(lang, pagina))
       .replace(/{{URL}}/g, SITE + I.urlDe(lang, pagina))
@@ -128,7 +139,7 @@ function gerarIdioma(lang) {
           ${p.medidas ? `<div class="maq__med"><span>${t("Altura")} <b>${p.medidas.altura}</b></span><span>${t("Largura")} <b>${p.medidas.largura}</b></span><span>${t("Compr.")} <b>${p.medidas.comprimento}</b></span></div>` : ""}
           ${coresHtml}
           <div class="maq__rodape">
-            <div class="preco"><small>${t("Preço")}</small>${brl(p.preco)}</div>
+            <div class="preco"><small>${t("Preço")}</small>${brl(p.preco)}${promoPreco(p.preco)}</div>
             <button class="btn btn--peq" type="button" data-orc="${p.id}">${t("Orçamento")}</button>
           </div>
         </div>
@@ -149,7 +160,7 @@ function gerarIdioma(lang) {
           ${p.servePara ? `<div class="serve">${t("Serve para:")} <b>${esc(t(p.servePara))}</b></div>` : ""}
           ${p.variantes ? `<div class="var">${p.variantes.map(v => `${esc(t(v.nome))}: ${brl(v.preco)}`).join(" · ")}</div>` : ""}
           ${coresPeca(p)}
-          <div class="preco">${p.variantes ? `<small>${t("a partir de")}</small>` : ""}${brl(p.preco)}</div>
+          <div class="preco">${p.variantes ? `<small>${t("a partir de")}</small>` : ""}${brl(p.preco)}${promoPreco(p.preco, true)}</div>
           <span class="peca__tipo">${t(p.tipo === "equipamento" ? "Equipamento" : "Peça")}</span>
           <a class="peca__pedir" href="${wa(msgPeca(p, p.cores && p.cores[0].nome))}" target="_blank" rel="noopener" aria-label="${esc(fmt(t("Pedir {nome} no WhatsApp"), { nome: t(p.nome) }))}">${t("Pedir")} ${ICO.seta}</a>
         </div>
@@ -178,9 +189,10 @@ function gerarIdioma(lang) {
   // ---- Dados para o JS
   const dados = {
     whatsapp: WA, idioma: lang,
-    t: { ...tObj(UI_SITE, t), cores: { Laranja: t("Laranja"), Verde: t("Verde"), "Tanto faz": t("Tanto faz") } },
+    t: { ...tObj(UI_SITE, t), ...(PR ? { promoMsg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"), parcelas: PR.parcelas } : {}), cores: { Laranja: t("Laranja"), Verde: t("Verde"), "Tanto faz": t("Tanto faz") } },
     produtos: Object.fromEntries(D.produtos.map(p => [p.id, {
       nome: t(p.nome), preco: brl(p.preco), tipo: p.tipo,
+      ...(PR ? { pix: brl(precoPix(p.preco)) } : {}),
       img: img((p.cores && p.cores[0].img) || p.imgs[0]),
       cores: (p.cores || []).map(c => ({ nome: c.nome, img: img(c.img) }))
     }]))
@@ -228,6 +240,7 @@ function gerarIdioma(lang) {
     .replace(/{{N_ACESS}}/g, acess.length)
     .replace(/{{ATUALIZADO}}/g, lang === "en" ? `${m}/${d}/${y}` : `${d}/${m}/${y}`)
     .replace(/{{preco_min_peca}}/g, brl(precoMinPeca))
+    .replace(/{{PROMO_FIM}}/g, PR ? dataFim(lang) : "")
     .replace(/{{preco:([\w-]+)}}/g, (_, id) => brl(P[id].preco))
     .replace(/{{img:([\w-]+)}}/g, (_, id) => img((P[id].cores && P[id].cores[0].img) || P[id].imgs[0]))
     .replace(/{{imgv:([\w-]+)}}/g, (_, id) => img(((P[id].cores || []).find(c => c.nome === "Verde") || {}).img || (P[id].cores && P[id].cores[0].img) || P[id].imgs[0]))
@@ -249,13 +262,13 @@ function gerarIdioma(lang) {
       <span>${esc(t(c.nome))}<em>${esc(sub)}</em></span>
     </a>`;
   }).join("\n");
-  saidas.push(salvar("/links/", modelo("src/links.html", "/links/").replace("{{LINKS_CATS}}", cardsCat).replace(/{{VERSAO}}/g, versao)));
+  saidas.push(salvar("/links/", modelo("src/links.html", "/links/").replace("{{LINKS_CATS}}", cardsCat).replace(/{{PROMO_FIM}}/g, PR ? dataFim(lang) : "").replace(/{{VERSAO}}/g, versao)));
 
   // ---- Catálogo online (os produtos traduzidos vão num JSON por idioma)
   let srcCat = "/catalogo/produtos.json";
   if (lang !== "pt") { srcCat = `/catalogo/i18n/produtos.${lang}.json`; salvaJSON("public" + srcCat, produtosEm(t)); }
-  const uiCat = { ...tObj(UI_CAT, t), idioma: lang };
-  saidas.push(salvar("/catalogo/", modelo("src/catalogo.html", "/catalogo/").replace("{{DADOS_SRC}}", srcCat)
+  const uiCat = { ...tObj(UI_CAT, t), idioma: lang, ...(PR ? { promo: { pix: PR.pixDesconto, parcelas: PR.parcelas, noPix: t("no Pix"), parc: t("ou {n}x de {valor} sem juros"), msg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal") } } : {}) };
+  saidas.push(salvar("/catalogo/", modelo("src/catalogo.html", "/catalogo/").replace(/{{PROMO_FIM}}/g, PR ? dataFim(lang) : "").replace("{{DADOS_SRC}}", srcCat)
     .replace("{{UI}}", JSON.stringify(uiCat).replace(/</g, "\\u003c")).replace(/{{VERSAO}}/g, versao)));
 
   // ---- Vídeos
@@ -264,7 +277,7 @@ function gerarIdioma(lang) {
     srcVid = `/videos/i18n/videos.${lang}.json`;
     salvaJSON("public" + srcVid, { ...V, categorias: V.categorias.map(c => ({ ...c, nome: t(c.nome) })), videos: V.videos.map(v => ({ ...v, titulo: t(v.titulo) })) });
   }
-  saidas.push(salvar("/videos/", modelo("src/videos.html", "/videos/").replace("{{DADOS_SRC}}", srcVid)
+  saidas.push(salvar("/videos/", modelo("src/videos.html", "/videos/").replace(/{{PROMO_FIM}}/g, PR ? dataFim(lang) : "").replace("{{DADOS_SRC}}", srcVid)
     .replace("{{UI}}", JSON.stringify(tObj(UI_VID, t)).replace(/</g, "\\u003c")).replace(/{{VERSAO}}/g, versao)));
 
   console.log(`ok · ${L.nome} · ${saidas.join(" · ")}`);

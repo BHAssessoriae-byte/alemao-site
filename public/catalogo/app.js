@@ -5,13 +5,19 @@ const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 const sem = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let DADOS, filtro = "todos";
+// Promoção (config.json → promo): preço no Pix e 12x. Só aparece quando /assets/promo.js liga <html class="promo">.
+const PRM = UI.promo || null;
+const cent = v => Math.round(v * 100) / 100;
+const pixDe = v => cent(v * (1 - PRM.pix / 100));
+const promoHtml = v => !PRM ? "" : `<div class="preco-promo so-promo"><span class="pr-pix"><b>${brl(pixDe(v))}</b> ${PRM.noPix}</span><span class="pr-parc">${fmt(PRM.parc, { n: PRM.parcelas, valor: brl(cent(v / PRM.parcelas)) })}</span></div>`;
 
 function waLink(texto){ return `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(texto)}`; }
 function mensagem(p, variante, cor){
   const preco = brl(variante ? variante.preco : p.preco);
   const nome = p.nome + (variante ? ` – ${variante.nome}` : "");
   const modelo = p.tipo === "maquina" ? UI.msgMaquina : p.tipo === "equipamento" ? UI.msgEquip : UI.msgPeca;
-  return fmt(modelo, { nome, preco, cor: cor ? fmt(UI.naCor, { cor }) : "" });
+  const base = fmt(modelo, { nome, preco, cor: cor ? fmt(UI.naCor, { cor }) : "" });
+  return PRM && window.PROMO_ATIVA ? base + "\n" + fmt(PRM.msg, { pix: brl(pixDe(variante ? variante.preco : p.preco)), n: PRM.parcelas }) : base;
 }
 
 function card(p){
@@ -33,7 +39,7 @@ function card(p){
       ${p.servePara ? `<div class="serve">${UI.servePara} <b>${p.servePara}</b></div>` : ""}
       ${p.cores ? `<div class="serve">${UI.cor} <b class="cor-nome">${p.cores[0].nome}</b> · ${UI.disponivel}</div>` : ""}
       ${med}${variantes}
-      <div class="preco"><small>R$</small>${brl(p.preco).replace("R$","").trim()}</div>
+      <div class="preco"><small>R$</small>${brl(p.preco).replace("R$","").trim()}</div>${promoHtml(p.preco)}
       <a class="pedir" target="_blank" rel="noopener" href="${waLink(mensagem(p, null, p.cores && p.cores[0].nome))}">${WA_ICON}${UI.pedir}</a>
     </div>`;
   // trocar foto / cor
@@ -51,6 +57,7 @@ function card(p){
     el.querySelectorAll(".variantes button").forEach(x => x.classList.toggle("ativo", x === b));
     const v = varSel = p.variantes[+b.dataset.i];
     preco.innerHTML = `<small>R$</small>${brl(v.preco).replace("R$","").trim()}`;
+    const pp = el.querySelector(".preco-promo"); if (pp) pp.outerHTML = promoHtml(v.preco);
     pedir.href = waLink(mensagem(p, v, corSel));
   }));
   return el;

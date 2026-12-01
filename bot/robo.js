@@ -118,7 +118,7 @@ function listaMaquinas(to, produtos) {
     [{ title: 'Máquinas', rows: maq.map((p) => ({
       id: 'maq_' + p.id,
       title: corta(p.modelo ? `${p.modelo} – ${CURTO[p.cat] || p.cat}` : p.nome, 24),
-      description: corta(real(p.preco) + ' · ' + p.nome, 72),
+      description: corta(promoAtiva() ? `${real(p.preco)} · Pix ${real(pixDe(p.preco))}` : real(p.preco) + ' · ' + p.nome, 72),
     })) }],
     'Preços conforme o catálogo');
 }
@@ -149,6 +149,7 @@ function fatos(produtos) {
     `CATÁLOGO: ${CFG.catalogoSite} (PDF: ${CFG.catalogoPdf})`,
     'NÚMEROS: mais de 500 máquinas vendidas e mais de 300 clientes ativos.',
     'DETALHES: a A2 tem controlador de velocidade. A A3 é a máquina compacta.',
+    ...(promoAtiva() ? [`PROMOÇÃO: ${PROMO.nome} até ${PROMO.fim.split('-').reverse().join('/')}: ${PROMO.pixDesconto}% de desconto no Pix em todo o catálogo ou ${PROMO.parcelas}x sem juros no valor normal. Preço no Pix = preço normal menos ${PROMO.pixDesconto}%.`] : []),
     'MÁQUINAS:', ...produtos.filter((p) => p.tipo === 'maquina').map(linha),
     'EQUIPAMENTOS:', ...produtos.filter((p) => p.tipo === 'equipamento').map(linha),
     'PEÇAS:', ...produtos.filter((p) => p.tipo === 'peca').map(linha),
@@ -180,11 +181,16 @@ est.c = est.c || {}; est.vistos = est.vistos || [];
 const saida = [];
 const envia = (phoneId, payload) => saida.push({ json: { url: `${CFG.graph}/${phoneId}/messages`, payload } });
 
-let produtos = null;
+let produtos = null, PROMO = null;
+// Promoção (vem do produtos.json, campo "promo", gerado a partir do config.json do site): vale entre inicio e fim (Brasília)
+const promoAtiva = () => { if (!PROMO) return false; const d = agoraSP(); const h = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return h >= PROMO.inicio && h <= PROMO.fim; };
+const pixDe = (v) => Math.round(v * (1 - PROMO.pixDesconto / 100) * 100) / 100;
+const promoLinha = (v) => `🎈 *${PROMO.nome}:* ${real(pixDe(v))} no Pix ou ${PROMO.parcelas}x de ${real(Math.round(v / PROMO.parcelas * 100) / 100)} sem juros`;
 async function carregaProdutos() {
   if (produtos) return produtos;
   const r = await this_.helpers.httpRequest({ url: CFG.produtosUrl, json: true, timeout: 8000 });
-  produtos = (typeof r === 'string' ? JSON.parse(r) : r).produtos || [];
+  const j = typeof r === 'string' ? JSON.parse(r) : r;
+  produtos = j.produtos || []; PROMO = j.promo || null;
   return produtos;
 }
 const this_ = this;
@@ -249,7 +255,7 @@ for (const entry of corpo.entry || []) {
         else if (/catalog|pdf/.test(txt)) id = 'menu_catalogo';
         else if (/video|tutorial|youtube/.test(txt)) id = 'menu_videos';
         else if (/horario|que horas|\babre|fecha|funcionamento|aberto/.test(txt)) id = 'menu_horario';
-        else if (/pagamento|pagar|pix|link de pag|boleto|cartao/.test(txt)) id = 'faq_pagamento';
+        else if (/pagamento|pagar|\bpago\b|pix|link de pag|boleto|cartao|desconto|promoca/.test(txt)) id = 'faq_pagamento';
         else if (/frete|envio|entrega|transportadora/.test(txt)) id = 'faq_frete';
         else if (/garantia/.test(txt)) id = 'faq_garantia';
         else if (/manual/.test(txt)) id = 'faq_manual';
@@ -268,7 +274,9 @@ for (const entry of corpo.entry || []) {
             [['menu_maquinas', 'Escolher máquina'], ['menu_vendedor', 'Falar c/ vendedor']]));
         } else if (id === 'faq_pagamento') {
           // confirmado 24/11: Pix ou link de pagamento, enviado por vendas/financeiro logo após o pedido
-          envia(phoneId, botoes(de, '💳 O pagamento é por *Pix* ou *link de pagamento*.\nAssim que você escolhe a máquina, nosso setor de vendas e financeiro te envia o pagamento por aqui.',
+          await carregaProdutos();
+          envia(phoneId, botoes(de, '💳 O pagamento é por *Pix* ou *link de pagamento*.\nAssim que você escolhe a máquina, nosso setor de vendas e financeiro te envia o pagamento por aqui.' +
+            (promoAtiva() ? `\n\n🎈 *${PROMO.nome}* (até ${PROMO.fim.split('-').reverse().join('/')}): *${PROMO.pixDesconto}% de desconto no Pix* ou *${PROMO.parcelas}x sem juros* no valor normal.` : ''),
             [['menu_maquinas', 'Escolher máquina'], ['menu_vendedor', 'Falar c/ vendedor']]));
         } else if (id === 'faq_frete') {
           // confirmado 24/11: frete calculado pelo financeiro (valor e prazo nunca pelo robô)
@@ -293,7 +301,7 @@ for (const entry of corpo.entry || []) {
           if (!p) { envia(phoneId, listaMaquinas(de, produtos)); continue; }
           c.escolha = p.id;
           // foto + nome + preço + botões numa mensagem só (não tem como chegarem fora de ordem)
-          envia(phoneId, botoes(de, `✅ Você escolheu:\n*${p.nome}*\n${real(p.preco)}\n\nQuer seguir com o pedido dessa máquina?`,
+          envia(phoneId, botoes(de, `✅ Você escolheu:\n*${p.nome}*\n${real(p.preco)}${promoAtiva() ? '\n' + promoLinha(p.preco) : ''}\n\nQuer seguir com o pedido dessa máquina?`,
             [['vend_' + p.id, 'Quero essa'], ['menu_maquinas', 'Ver outras'], ['menu_catalogo', 'Catálogo PDF']],
             CFG.fotoWa(p.id)));
         } else if (id === 'menu_vendedor' || id.startsWith('vend_') || id === 'midia') {

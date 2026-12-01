@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-promo-inicio="2026-12-01" data-promo-fim="2026-12-31">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,6 +39,9 @@
     clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .2s,background .2s}
   .pdf:hover{transform:translateY(-2px);background:#fff}
   .pdf svg{width:18px;height:18px}
+  .promo-cat{margin-top:18px}
+  .promo-cat__banner{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(243,108,16,.45),0 18px 40px -18px rgba(243,108,16,.55)}
+  .promo-cat .promo-linha{max-width:none;font-size:15px}
 
   /* barra de filtros */
   .filtros{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0;margin-top:14px;border-bottom:1px solid #1d1d1d}
@@ -97,6 +100,8 @@
   .variantes button.ativo{border-color:var(--laranja);color:var(--branco);background:rgba(243,108,16,.12)}
   .preco{margin-top:auto;padding-top:6px;font-size:22px;font-weight:800;letter-spacing:-.3px}
   .grade.pecas .preco{font-size:18px}
+  .preco-promo{font-size:20px;margin-bottom:4px}
+  .grade.pecas .preco-promo{font-size:16px}
   .preco small{font-size:12px;font-weight:600;color:var(--texto-3);margin-right:4px}
   .pedir{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;cursor:pointer;
     font:700 14px "Montserrat",sans-serif;color:#111;background:var(--laranja);text-decoration:none;
@@ -152,7 +157,9 @@
 <link rel="alternate" hreflang="en" href="https://www.alemaoafiacao.com.br/en/catalogo/">
 <link rel="alternate" hreflang="es" href="https://www.alemaoafiacao.com.br/es/catalogo/">
 <link rel="alternate" hreflang="x-default" href="https://www.alemaoafiacao.com.br/catalogo/">
-<link rel="stylesheet" href="/assets/idioma.css?v=mwm26v0u">
+<link rel="stylesheet" href="/assets/idioma.css?v=mx400s0u">
+<link rel="stylesheet" href="/assets/promo.css?v=mx400s0u">
+<script src="/assets/promo.js?v=mx400s0u"></script>
 </head>
 <body>
 <div class="wrap">
@@ -176,6 +183,11 @@
   </div>
 </div>
 
+<div class="wrap promo-cat so-promo entra" style="animation-delay:.2s">
+  <img class="promo-cat__banner" src="/assets/promo/banner-laranja-900.webp" srcset="/assets/promo/banner-laranja-900.webp 900w, /assets/promo/banner-laranja-1600.webp 1600w" sizes="(min-width:1120px) 1088px, 100vw" width="1600" height="900" alt="Promoção de Fim de Ano Alemão: 10% de desconto no Pix ou 12x sem juros no valor normal">
+  <p class="promo-linha"><b>10% de desconto no Pix</b> ou <b>12x sem juros</b> no valor normal, em todo o catálogo. Válida até 31/12/2026.</p>
+</div>
+
 <div class="filtros">
   <div class="wrap">
     <label class="busca">
@@ -187,7 +199,7 @@
 </div>
 
 <main class="wrap" id="lista" data-src="/catalogo/produtos.json"></main>
-<script type="application/json" id="ui">{"altura":"Altura","largura":"Largura","comprimento":"Comprimento","corDe":"Cor {cor}","verFoto":"Ver foto {n}","servePara":"Serve para:","cor":"Cor:","disponivel":"disponível em laranja e verde","pedir":"Pedir no WhatsApp","tudo":"Tudo","itens":"itens","item":"item","msgMaquina":"Olá! Vi no catálogo online e tenho interesse na *{nome}*{cor} ({preco}).","msgEquip":"Olá! Vi no catálogo online e quero o equipamento *{nome}*{cor} ({preco}).","msgPeca":"Olá! Vi no catálogo online e quero a peça *{nome}*{cor} ({preco}).","naCor":" na cor *{cor}*","msgGeral":"Olá! Vi o catálogo online e gostaria de mais informações.","compTitulo":"Diferença entre A1 e A2","compPreco":"Preço","compControle":"Controlador de velocidade","nao":"Não","sim":"Sim","compLC":"Largura × comprimento","compEixo":"Eixo mancal","compEixoA1":"Sem rebolo com balanceador","simples":"Simples","compKit":"Kit rampa","completo":"Completo","idioma":"pt"}</script>
+<script type="application/json" id="ui">{"altura":"Altura","largura":"Largura","comprimento":"Comprimento","corDe":"Cor {cor}","verFoto":"Ver foto {n}","servePara":"Serve para:","cor":"Cor:","disponivel":"disponível em laranja e verde","pedir":"Pedir no WhatsApp","tudo":"Tudo","itens":"itens","item":"item","msgMaquina":"Olá! Vi no catálogo online e tenho interesse na *{nome}*{cor} ({preco}).","msgEquip":"Olá! Vi no catálogo online e quero o equipamento *{nome}*{cor} ({preco}).","msgPeca":"Olá! Vi no catálogo online e quero a peça *{nome}*{cor} ({preco}).","naCor":" na cor *{cor}*","msgGeral":"Olá! Vi o catálogo online e gostaria de mais informações.","compTitulo":"Diferença entre A1 e A2","compPreco":"Preço","compControle":"Controlador de velocidade","nao":"Não","sim":"Sim","compLC":"Largura × comprimento","compEixo":"Eixo mancal","compEixoA1":"Sem rebolo com balanceador","simples":"Simples","compKit":"Kit rampa","completo":"Completo","idioma":"pt","promo":{"pix":10,"parcelas":12,"noPix":"no Pix","parc":"ou {n}x de {valor} sem juros","msg":"Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"}}</script>
 <div class="wrap"><p class="vazio" id="vazio" hidden>Nada encontrado. Tente outro nome ou fale com a gente no WhatsApp.</p></div>
 
 <div class="wrap">
@@ -209,7 +221,7 @@
   Falar no WhatsApp
 </a>
 
-<script src="/catalogo/app.js?v=mwm26v0u"></script>
-<script src="/assets/idioma.js?v=mwm26v0u" defer></script>
+<script src="/catalogo/app.js?v=mx400s0u"></script>
+<script src="/assets/idioma.js?v=mx400s0u" defer></script>
 </body>
 </html>

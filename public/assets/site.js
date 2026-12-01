@@ -216,7 +216,7 @@
     const id = b.dataset.orc, p = D.produtos[id], card = b.closest(".maq");
     const cor = card && card.dataset.cor;
     fModal.produto.value = id;
-    $("#mo-titulo").textContent = p.nome; $("#mo-preco").textContent = p.preco;
+    $("#mo-titulo").textContent = p.nome; $("#mo-preco").textContent = p.pix && document.documentElement.classList.contains("promo") ? `${p.preco} · ${p.pix} Pix` : p.preco;
     const c = p.cores.find(x => x.nome === cor); $("#mo-img").src = c ? c.img : p.img;
     mostraCores($("#m-cores", mOrc), p, cor || p.cores[0]?.nome);
     abrir(mOrc);
@@ -234,6 +234,7 @@
     const obs = f.obs.value.trim();
     const l = [T.orc, ""];
     l.push(p ? `*${T[p.tipo] || T.peca}:* ${p.nome} (${p.preco})` : `*${T.maquina}:* ${T.naoSei}`);
+    if (p && p.pix && T.promoMsg && document.documentElement.classList.contains("promo")) l.push(fmt(T.promoMsg, { pix: p.pix, n: T.parcelas }));
     if (p && p.cores.length > 1 && cor) l.push(`*${T.cor}:* ${corNome(cor)}`);
     l.push(`*${T.nome}:* ${nome}`, `*${T.cidade}:* ${cidade}`);
     if (uso) l.push(`*${T.uso}:* ${uso}`);

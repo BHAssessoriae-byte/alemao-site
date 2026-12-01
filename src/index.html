@@ -94,10 +94,30 @@
   <a class="rolar" href="#maquinas" aria-label="Rolar para as máquinas"><span></span>Role</a>
 </section>
 
+<!-- PROMOÇÃO DE FIM DE ANO (só aparece nas datas do config.json → promo) -->
+<section class="promo-sec so-promo" id="promocao" aria-labelledby="t-promo">
+  <div class="wrap promo-sec__in">
+    <div class="promo-sec__banner rv">
+      <img class="tema-lar" src="/assets/promo/banner-laranja-900.webp" srcset="/assets/promo/banner-laranja-900.webp 900w, /assets/promo/banner-laranja-1600.webp 1600w" sizes="(min-width:1000px) 600px, 100vw" alt="Promoção de Fim de Ano Alemão: 10% de desconto no Pix ou 12x sem juros no valor normal" width="1600" height="900" loading="lazy" decoding="async">
+      <img class="tema-ver" src="/assets/promo/banner-verde-900.webp" srcset="/assets/promo/banner-verde-900.webp 900w, /assets/promo/banner-verde-1600.webp 1600w" sizes="(min-width:1000px) 600px, 100vw" alt="Promoção de Fim de Ano Alemão: 10% de desconto no Pix ou 12x sem juros no valor normal" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="promo-sec__txt rv">
+      <div class="rotulo"><i>///</i> Promoção de Fim de Ano</div>
+      <h2 id="t-promo">10% de desconto no Pix <em>ou 12x sem juros</em></h2>
+      <p>Vale para todo o catálogo: máquinas, equipamentos e peças. O parcelamento em 12x é no valor normal, sem juros.</p>
+      <p class="promo-sec__ate">Válida até {{PROMO_FIM}}</p>
+      <div class="hero__ctas">
+        <a class="btn" href="#maquinas">Ver máquinas</a>
+        <a class="btn btn--fantasma" href="{{wa:Olá! Vi a Promoção de Fim de Ano no site e quero aproveitar.}}" target="_blank" rel="noopener">{{ico:wa}} Quero aproveitar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="faixa" aria-hidden="true">
   <div class="faixa__trilho">
-    <span>Alicate de cutícula</span><span>Tesouras</span><span>Facas</span><span>Equipamentos</span><span>Peças de reposição</span><span>Entrega em todo o Brasil</span><span>{{c.garantiaMaquinas}} de garantia</span><span>Exportação</span><span>Pedido pelo WhatsApp</span>
-    <span>Alicate de cutícula</span><span>Tesouras</span><span>Facas</span><span>Equipamentos</span><span>Peças de reposição</span><span>Entrega em todo o Brasil</span><span>{{c.garantiaMaquinas}} de garantia</span><span>Exportação</span><span>Pedido pelo WhatsApp</span>
+    <span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="sem-promo">Alicate de cutícula</span><span class="sem-promo">Tesouras</span><span class="sem-promo">Facas</span><span class="sem-promo">Equipamentos</span><span class="sem-promo">Peças de reposição</span><span class="sem-promo">Entrega em todo o Brasil</span><span class="sem-promo">{{c.garantiaMaquinas}} de garantia</span><span class="sem-promo">Exportação</span><span class="sem-promo">Pedido pelo WhatsApp</span>
+    <span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="so-promo">Promoção de Fim de Ano</span><span class="sem-promo">Alicate de cutícula</span><span class="sem-promo">Tesouras</span><span class="sem-promo">Facas</span><span class="sem-promo">Equipamentos</span><span class="sem-promo">Peças de reposição</span><span class="sem-promo">Entrega em todo o Brasil</span><span class="sem-promo">{{c.garantiaMaquinas}} de garantia</span><span class="sem-promo">Exportação</span><span class="sem-promo">Pedido pelo WhatsApp</span>
   </div>
 </div>
 
@@ -123,6 +143,7 @@
         <a class="btn" href="{{wa:Olá! Vi o site e quero ajuda para escolher a máquina certa.}}" target="_blank" rel="noopener">{{ico:wa}} Falar com a equipe</a>
       </article>
     </div>
+    <p class="aviso-preco so-promo"><b>Promoção de Fim de Ano: 10% de desconto no Pix ou 12x sem juros no valor normal, até {{PROMO_FIM}}.</b></p>
     <p class="aviso-preco">Preços sujeitos a alteração · atualizados em {{ATUALIZADO}}. Frete e forma de pagamento são informados no atendimento. <a href="/catalogo/">Ver catálogo completo</a></p>
   </div>
 </section>

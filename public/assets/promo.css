@@ -1,0 +1,69 @@
+/* Promoção de Fim de Ano · Alemão Afiação (BH Comunicação)
+   Tudo com a classe .so-promo só aparece quando promo.js liga <html class="promo"> (01/12 a 31/12, horário de Brasília). */
+html:not(.promo) .so-promo{display:none!important}
+
+/* ---------- balões subindo pelas laterais ---------- */
+.baloes{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden}
+.balao{position:absolute;bottom:0;width:calc(var(--w) * 1px);aspect-ratio:200/634;
+  transform:translateY(105%);animation:promo-sobe var(--d) linear var(--dl) infinite;will-change:transform}
+.balao--esq{left:var(--x)}
+.balao--dir{right:var(--x)}
+.balao i{display:block;width:100%;height:100%;background:center top/contain no-repeat;transform-origin:50% 12%;
+  animation:promo-balanca var(--s) ease-in-out infinite alternate}
+.balao--cor i{background-image:url("/assets/promo/balao-laranja.webp")}
+html[data-tema=verde] .balao--cor i{background-image:url("/assets/promo/balao-verde.webp")}
+.balao--preto i{background-image:url("/assets/promo/balao-preto.webp");filter:drop-shadow(0 0 10px rgba(255,255,255,.22)) brightness(1.15)}
+@keyframes promo-sobe{from{transform:translateY(105%)}to{transform:translateY(calc(-100vh - 100%))}}
+@keyframes promo-balanca{from{transform:translateX(-9px) rotate(-5deg)}to{transform:translateX(9px) rotate(5deg)}}
+@media (max-width:760px){
+  .balao{width:calc(var(--w) * .52px);opacity:.88}
+  .balao--esq{left:calc(var(--x) * .35)} .balao--dir{right:calc(var(--x) * .35)}
+}
+@media (prefers-reduced-motion:reduce){.baloes{display:none}}
+
+/* ---------- preço com Pix e 12x ---------- */
+.pr-pix{display:block;margin-top:6px;font-size:.78em;font-weight:600;line-height:1.25;color:#e8e8e8;letter-spacing:0}
+.pr-pix b{display:inline-block;font-weight:800;color:var(--laranja,#F36C10);font-size:1.18em}
+.pr-parc{display:block;margin-top:2px;font-size:.62em;font-weight:500;line-height:1.3;color:#a9a9a9;letter-spacing:0}
+.pr-tag{display:inline-block;margin-bottom:6px;padding:3px 8px;border-radius:3px;background:var(--laranja,#F36C10);color:#111;
+  font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- selo flutuando (link na bio e catálogo) ---------- */
+.promo-selo{display:block;margin:0 auto;width:min(340px,86%);height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));
+  animation:promo-flutua 3.6s ease-in-out infinite alternate}
+@keyframes promo-flutua{from{transform:translateY(-4px) rotate(-1.5deg)}to{transform:translateY(6px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.promo-selo{animation:none}}
+.promo-linha{margin:10px auto 0;max-width:380px;text-align:center;font-size:14px;line-height:1.5;color:#d9d9d9}
+.promo-linha b{color:var(--laranja,#F36C10)}
+
+/* tema laranja / verde (site) */
+html[data-tema=verde] .tema-lar{display:none!important}
+html:not([data-tema=verde]) .tema-ver{display:none!important}
+
+/* ---------- seção da promoção no site (logo depois do topo) ---------- */
+.promo-sec{position:relative;z-index:4;padding:36px 0 46px;
+  background:radial-gradient(60% 80% at 18% 50%,rgba(243,108,16,.16),transparent 70%),var(--preto,#0B0B0B)}
+html[data-tema=verde] .promo-sec{background:radial-gradient(60% 80% at 18% 50%,rgba(108,199,43,.16),transparent 70%),var(--preto,#0B0B0B)}
+.promo-sec__in{display:grid;gap:26px;align-items:center}
+@media (min-width:900px){.promo-sec__in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:52px}}
+.promo-sec__banner img{display:block;width:100%;height:auto;border-radius:12px;
+  box-shadow:0 0 0 1px var(--laranja,#F36C10),0 26px 60px -26px var(--laranja,#F36C10)}
+.promo-sec h2{font-size:clamp(28px,4.6vw,48px);font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:10px 0 14px}
+.promo-sec h2 em{display:block;font-style:normal;color:var(--laranja,#F36C10)}
+.promo-sec p{color:var(--texto-2,#b5b5b5);font-size:16px;line-height:1.55;max-width:520px}
+.promo-sec .promo-sec__ate{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--laranja,#F36C10);
+  color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em}
+.promo-sec .hero__ctas{margin-top:22px}
+.aviso-preco.so-promo b{color:var(--laranja,#F36C10)}
+
+/* ajustes por página */
+.pr-pix{white-space:nowrap}
+.maq__rodape .pr-pix{font-size:15px}
+.maq__rodape .pr-pix b{font-size:22px}
+.maq__rodape .pr-parc{font-size:12px}
+.peca .pr-pix{font-size:13px;color:#555}
+.peca .pr-pix b{font-size:16px}
+.peca .pr-parc{font-size:11px;color:#777}
+html.promo .sem-promo{display:none!important}
+html.promo .maq__rodape{flex-wrap:wrap;row-gap:12px}
+html.promo .maq__rodape .btn{margin-left:auto}
