@@ -4,6 +4,7 @@
 #   IP anonimizado (--anonymize-ip), robôs ignorados, sem cookies. O painel fica em /estatisticas/<código>/;
 #   o código é criado aqui na 1ª vez (/stats/.token) e fica só no servidor. Para trocar: apagar /stats/.token e reiniciar.
 # - 1 vez por dia apaga as linhas com mais de 6 meses (Marco Civil da Internet, art. 15: guardar 6 meses).
+export LANG=pt_BR.UTF-8 LC_ALL=pt_BR.UTF-8   # painel em português
 LOG=/logs/access.log
 [ -s /stats/.token ] || head -c 24 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 24 > /stats/.token
 TOKEN=$(cat /stats/.token)
