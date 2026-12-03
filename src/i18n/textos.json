@@ -1712,6 +1712,30 @@
   "Vídeo da Promoção de Fim de Ano da Alemão": [
    "Alemão Year-End Sale video",
    "Video de la Promoción de Fin de Año de Alemão"
+  ],
+  "Abrindo o WhatsApp…": [
+   "Opening WhatsApp…",
+   "Abriendo WhatsApp…"
+  ],
+  "Abrindo o WhatsApp com o preço atualizado…": [
+   "Opening WhatsApp with the current price…",
+   "Abriendo WhatsApp con el precio actualizado…"
+  ],
+  "Se não abrir, toque aqui": [
+   "If it doesn't open, tap here",
+   "Si no se abre, toca aquí"
+  ],
+  "Ver o catálogo atualizado": [
+   "See the current catalog",
+   "Ver el catálogo actualizado"
+  ],
+  "Catálogo de {data}. Preços e condições podem mudar: veja sempre a versão atual em {link}": [
+   "Catalog of {data}. Prices and terms may change: always check the current version at {link}",
+   "Catálogo del {data}. Precios y condiciones pueden cambiar: consulta siempre la versión actual en {link}"
+  ],
+  "Versão de {data}": [
+   "Version of {data}",
+   "Versión del {data}"
   ]
  }
 }

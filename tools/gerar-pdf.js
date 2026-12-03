@@ -34,11 +34,15 @@ const t = I.tradutor(lang), brl = I.brlDe(lang), C = I.configDe(C0, lang);
 const dataBR = d => { const [a, b, c] = d.split("-"); return lang === "en" ? `${b}/${c}/${a}` : `${c}/${b}/${a}`; };
 const promoP = (v, maquina) => !PR ? "" : `<div class="ppix"><b>${brl(cent(v * (1 - PR.pixDesconto / 100)))}</b> ${t("no Pix")}</div>` + (maquina ? `<div class="pparc">${fmt(t("ou {n}x de {valor} sem juros"), { n: PR.parcelas, valor: brl(cent(v / PR.parcelas)) })}</div>` : "");
 const promoTxt = !PR ? "" : fmt(t("Promoção de Fim de Ano: 10% de desconto no Pix em todo o catálogo ou 12x sem juros nas máquinas, no valor normal, de {inicio} a {fim}."), { inicio: dataBR(PR.inicio), fim: dataBR(PR.fim) });
+// Links dos produtos passam por /pedir/: o WhatsApp abre com o preço do dia, mesmo num PDF antigo
+const pedirUrl = p => `https://${C0.dominio}${I.IDIOMAS[lang].prefixo}/pedir/?p=${encodeURIComponent(p.id)}`;
+const geradoEm = dataBR(hojeSP);
+const versaoTxt = fmt(t("Catálogo de {data}. Preços e condições podem mudar: veja sempre a versão atual em {link}"), { data: geradoEm, link: `${C0.dominio}${I.IDIOMAS[lang].prefixo}/catalogo` });
 const msg = p => fmt(t(p.tipo === "maquina" ? "Olá! Vi no catálogo em PDF e tenho interesse na *{nome}* ({preco})."
   : p.tipo === "equipamento" ? "Olá! Vi no catálogo em PDF e quero o equipamento *{nome}* ({preco})." : "Olá! Vi no catálogo em PDF e quero a peça *{nome}* ({preco})."),
   { nome: t(p.nome), preco: brl(p.preco) });
 const card = p => `
-  <a class="item ${p.tipo}" href="${wa(msg(p))}">
+  <a class="item ${p.tipo}" href="${pedirUrl(p)}">
     <div class="foto">${p.modelo ? `<span class="selo">${p.modelo}</span>` : ""}<img src="${img(p.imgs[0], p.tipo === "maquina")}"></div>
     <div class="txt">
       <h3>${t(p.nome)}</h3>
@@ -72,6 +76,7 @@ html{background:#0B0B0B}
 .capa p{margin-top:5mm;font-size:11pt;color:#b5b5b5;line-height:1.6}
 .capa .wa{display:inline-block;margin-top:10mm;background:#F36C10;color:#111;font-weight:800;font-size:12pt;padding:4mm 8mm;text-decoration:none;clip-path:polygon(3mm 0,100% 0,calc(100% - 3mm) 100%,0 100%)}
 .capa .rod{position:absolute;bottom:14mm;font-size:8pt;color:#777}
+.capa{z-index:2;background:#0B0B0B}
 section{margin-bottom:8mm}
 h2{font-size:13pt;font-weight:800;letter-spacing:.8pt;text-transform:uppercase;margin:0 0 5mm;break-after:avoid}
 h2 i{color:#F36C10;letter-spacing:-1pt}
@@ -98,15 +103,19 @@ section.pecas .preco{font-size:12pt}
 .pedir{font-size:8pt;font-weight:700;color:#F36C10}
 .final{margin-top:6mm;padding:5mm;background:#171717;border-radius:2mm;font-size:9pt;color:#b5b5b5;line-height:1.6;break-inside:avoid}
 .final b{color:#fff}
+.capa .versao{margin-top:4mm;display:inline-block;padding:1.5mm 4mm;border:.3mm solid #F36C10;border-radius:10mm;font-size:9pt;font-weight:700;color:#fff;letter-spacing:.4pt}
+.rodape-fixo{position:fixed;left:0;right:0;bottom:0;height:8mm;display:flex;align-items:center;justify-content:center;background:#0B0B0B;color:#9a9a9a;font-size:7.5pt;border-top:.3mm solid #262626}
 </style></head><body>
 <div class="capa${PR ? " com-promo" : ""}">
   <img src="${logo}">
   <h1>${t("CATÁLOGO")} <span>${new Date(D.atualizado + "T12:00:00").getFullYear()}</span></h1>
   <p>${t("Máquinas para afiar alicate de cutícula, tesouras e facas")}<br>${t("Peças e acessórios")}</p>
   ${PR ? `<img class="promo" src="${selo}"><div class="promo-t">${promoTxt}</div>` : ""}
-  <a class="wa" href="${wa(t("Olá! Vi o catálogo em PDF e gostaria de mais informações."))}">${t("Pedidos pelo WhatsApp")} ${C.whatsappTexto}</a>
+  <div class="versao">${fmt(t("Versão de {data}"), { data: geradoEm })}</div>
+  <a class="wa" href="https://${C0.dominio}${I.IDIOMAS[lang].prefixo}/pedir/">${t("Pedidos pelo WhatsApp")} ${C.whatsappTexto}</a>
   <div class="rod">${t("Toque em qualquer produto para pedir pelo WhatsApp")} · ${C.dominio}${I.IDIOMAS[lang].prefixo}/catalogo</div>
 </div>
+<div class="rodape-fixo">${versaoTxt}</div>
 <div class="conteudo">
 ${secoes}
 <div class="final"><b>${t("Pedidos e dúvidas:")}</b> WhatsApp ${C.whatsappTexto} · ${C.horario} · ${C.dominio}<br>

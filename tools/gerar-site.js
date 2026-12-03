@@ -269,6 +269,23 @@ function gerarIdioma(lang) {
   let srcCat = "/catalogo/produtos.json";
   if (lang !== "pt") { srcCat = `/catalogo/i18n/produtos.${lang}.json`; salvaJSON("public" + srcCat, produtosEm(t)); }
   const uiCat = { ...tObj(UI_CAT, t), idioma: lang, ...(PR ? { promo: { pix: PR.pixDesconto, parcelas: PR.parcelas, noPix: t("no Pix"), parc: t("ou {n}x de {valor} sem juros"), msg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"), msgPix: t("Promoção de Fim de Ano: {pix} no Pix") } } : {}) };
+  // /pedir/?p=<id>: os links do PDF passam por aqui e a mensagem sai sempre com o preço atual (PDF antigo não manda preço velho)
+  const uiPedir = { idioma: lang, whatsapp: C0.whatsapp, dados: srcCat,
+    msgMaquina: t("Olá! Vi no catálogo em PDF e tenho interesse na *{nome}* ({preco})."),
+    msgEquip: t("Olá! Vi no catálogo em PDF e quero o equipamento *{nome}* ({preco})."),
+    msgPeca: t("Olá! Vi no catálogo em PDF e quero a peça *{nome}* ({preco})."),
+    msgGeral: t("Olá! Vi o catálogo em PDF e gostaria de mais informações."),
+    ...(PR ? { promoMsg: t("Promoção de Fim de Ano: {pix} no Pix ou {n}x sem juros no valor normal"), promoMsgPix: t("Promoção de Fim de Ano: {pix} no Pix") } : {}) };
+  saidas.push(salvar("/pedir/", `<!DOCTYPE html>
+<html lang="${L.html}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${t("Abrindo o WhatsApp…")} · Alemão</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0B;color:#F5F5F5;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#F36C10;font-weight:700}</style>
+</head><body><main><p>${t("Abrindo o WhatsApp com o preço atualizado…")}</p><p><a id="ir" href="https://wa.me/${C0.whatsapp}">${t("Se não abrir, toque aqui")}</a></p>
+<p><a href="${L.prefixo}/catalogo/">${t("Ver o catálogo atualizado")}</a></p></main>
+<script type="application/json" id="ui">${JSON.stringify(uiPedir).replace(/</g, "\\u003c")}</script>
+<script src="/assets/pedir.js?v=${versao}"></script>
+</body></html>
+`));
   saidas.push(salvar("/catalogo/", modelo("src/catalogo.html", "/catalogo/").replace(/{{PROMO_FIM}}/g, PR ? dataFim(lang) : "").replace("{{DADOS_SRC}}", srcCat)
     .replace("{{UI}}", JSON.stringify(uiCat).replace(/</g, "\\u003c")).replace(/{{VERSAO}}/g, versao)));
 
