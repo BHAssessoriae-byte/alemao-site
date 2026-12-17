@@ -252,8 +252,10 @@ for (const entry of corpo.entry || []) {
       if (fechado && (!c.avisoFora || agora - c.avisoFora > CFG.avisoForaHoras * 3600e3)) {
         c.avisoFora = agora;
         const fer = feriado();
-        envia(phoneId, texto(de, (fer ? `🕗 Hoje é feriado (${fer}) e não estamos atendendo.\n` : `🕗 Estamos fora do horário de atendimento (${CFG.horarioTexto}).\n`) +
-          `Um vendedor responde ${proximaAbertura()}. Enquanto isso, você já pode ver as máquinas e o catálogo aqui. 👇`));
+        envia(phoneId, texto(de, 'Agradecemos a sua mensagem! 😊\n' +
+          (fer ? `Hoje é feriado (${fer}) e não estamos disponíveis.` : 'No momento não estamos disponíveis.') +
+          `\n🕗 Nosso horário de atendimento é ${CFG.horarioTexto}. Voltamos ${proximaAbertura()}.` +
+          `\n\nEnquanto isso, entre no nosso site e veja as novidades em máquinas e equipamentos:\n🌐 ${CFG.site}`));
       }
 
       // decide a resposta
