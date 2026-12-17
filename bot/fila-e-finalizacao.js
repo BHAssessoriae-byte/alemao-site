@@ -23,6 +23,15 @@ if (!est.limpezaHist20261217) {
   }
   est.limpezaHist20261217 = true;
 }
+// Limpeza única 2 (17/12/2026): mensagens antigas da sincronização foram tratadas como novas e abriram
+// "transferências" falsas. Fecha todas (sem aviso de fila) menos as de quem falou com o robô depois das 22:20 UTC.
+if (!est.limpezaHist20261217b) {
+  const corte = Date.parse('2026-12-17T22:20:00Z');
+  for (const c of Object.values(est.c)) {
+    if (c.transfAberto && !((c.ultima || 0) > corte)) { c.transfAberto = false; c.filaAvisada = c.transferido; }
+  }
+  est.limpezaHist20261217b = true;
+}
 const agora = Date.now();
 const h = new Date(new Date().toLocaleString('en-US', { timeZone: CFG.fuso })).getHours();
 const podeMandar = h >= CFG.janela[0] && h < CFG.janela[1];

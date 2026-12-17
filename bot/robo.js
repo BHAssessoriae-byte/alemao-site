@@ -219,6 +219,9 @@ for (const entry of corpo.entry || []) {
 
     for (const m of v.messages || []) {
       if (!phoneId || !m.from) continue;
+      // Ignora mensagem antiga (ex.: sincronização do histórico ao conectar um número): só responde o que chegou agora.
+      const tsMsg = (Number(m.timestamp) || 0) * 1000;
+      if (tsMsg && Date.now() - tsMsg > 10 * 60e3) continue;
       if (est.vistos.includes(m.id)) continue;              // a Meta às vezes reenvia o mesmo aviso
       est.vistos.push(m.id); if (est.vistos.length > 300) est.vistos.splice(0, 100);
 
