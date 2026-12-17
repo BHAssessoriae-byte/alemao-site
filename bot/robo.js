@@ -205,9 +205,13 @@ for (const entry of corpo.entry || []) {
     if (ch.field === 'smb_message_echoes' || v.message_echoes) {
       for (const e of v.message_echoes || []) {
         if (!e.to) continue;
+        // Só conta resposta recente do vendedor. Ecos antigos (sincronização do histórico ao conectar) são ignorados,
+        // senão todos os clientes antigos ficariam com o robô em pausa.
+        const ts = (Number(e.timestamp) || 0) * 1000;
+        if (!ts || Date.now() - ts > 10 * 60e3) continue;
         const c = est.c[e.to] = est.c[e.to] || {};
-        c.pausaAte = Date.now() + CFG.pausaHoras * 3600e3;
-        c.vendedorEm = Date.now(); c.phoneId = phoneId;   // conta para o tempo de finalização do atendimento
+        c.pausaAte = ts + CFG.pausaHoras * 3600e3;
+        c.vendedorEm = ts; c.phoneId = phoneId;   // conta para o tempo de finalização do atendimento
         c.ativo = true; delete c.finalizado;
       }
       continue;
