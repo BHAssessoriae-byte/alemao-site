@@ -14,6 +14,15 @@ const CFG = {
     'Quando precisar, é só mandar um *oi* que a gente te atende de novo.\n— Equipe Alemão Afiação',
 };
 const est = $getWorkflowStaticData('global'); est.c = est.c || {};
+// Limpeza única (17/12/2026): a sincronização do histórico na conexão da Alemão pausou clientes antigos
+// como se o vendedor tivesse acabado de responder. Tira essas pausas (só de quem nunca falou com o robô).
+if (!est.limpezaHist20261217) {
+  const ini = Date.parse('2026-12-17T22:00:00Z'), fim = Date.parse('2026-12-17T22:35:00Z');
+  for (const c of Object.values(est.c)) {
+    if (!c.ultima && c.vendedorEm >= ini && c.vendedorEm <= fim) { delete c.pausaAte; delete c.vendedorEm; delete c.ativo; }
+  }
+  est.limpezaHist20261217 = true;
+}
 const agora = Date.now();
 const h = new Date(new Date().toLocaleString('en-US', { timeZone: CFG.fuso })).getHours();
 const podeMandar = h >= CFG.janela[0] && h < CFG.janela[1];
