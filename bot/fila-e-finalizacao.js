@@ -5,7 +5,7 @@
 //    pausa e esquece a conversa. Manda o aviso só entre 8h e 21h; à noite finaliza em silêncio.
 const CFG = {
   filaMin: 5,
-  filaTexto: '⏳ Você está na fila de atendimento. Nossa equipe já vai te responder por aqui mesmo.\nObrigado pela paciência! 🙏',
+  filaTexto: '⏳ Você está na fila de atendimento. Nossa equipe já vai te responder por aqui mesmo.\n\nEnquanto você aguarda, dá uma olhada no nosso site e nas nossas redes sociais:\n🌐 Site: https://www.alemaoafiacao.com.br\n🎬 Vídeos no YouTube: https://www.youtube.com/@alemaoafiacao5676\n📸 Instagram: https://www.instagram.com/afiacaoalemao\n\nObrigado pela paciência! 🙏',
   fimHoras: 5,
   janela: [8, 21],
   fuso: 'America/Sao_Paulo',
