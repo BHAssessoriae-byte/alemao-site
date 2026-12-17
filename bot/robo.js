@@ -275,7 +275,7 @@ for (const entry of corpo.entry || []) {
         } else if (id === 'faq_pagamento') {
           // confirmado 24/11: Pix ou link de pagamento, enviado por vendas/financeiro logo após o pedido
           await carregaProdutos();
-          envia(phoneId, botoes(de, '💳 O pagamento é por *Pix* ou *link de pagamento*.\nAssim que você escolhe a máquina, nosso setor de vendas e financeiro te envia o pagamento por aqui.' +
+          envia(phoneId, botoes(de, '💳 O pagamento é por *Pix* ou *link de pagamento*.\nAssim que você escolhe a máquina, nosso setor de vendas e financeiro te envia as formas de pagamento por aqui.' +
             (promoAtiva() ? `\n\n🎈 *${PROMO.nome}* (até ${PROMO.fim.split('-').reverse().join('/')}): *${PROMO.pixDesconto}% de desconto no Pix* em todo o catálogo ou *${PROMO.parcelas}x sem juros* nas máquinas, no valor normal.` : ''),
             [['menu_maquinas', 'Escolher máquina'], ['menu_vendedor', 'Falar c/ vendedor']]));
         } else if (id === 'faq_frete') {
@@ -306,7 +306,7 @@ for (const entry of corpo.entry || []) {
             CFG.fotoWa(p.id)));
         } else if (id === 'menu_vendedor' || id.startsWith('vend_') || id === 'midia') {
           const p = id.startsWith('vend_') ? (await carregaProdutos()).find((x) => x.id === id.slice(5)) : null;
-          let msg = p ? `Perfeito! 🙌 A ${CFG.vendas}, do nosso setor de vendas, vai continuar seu pedido da *${p.nome}* e te enviar o pagamento (Pix ou link de pagamento).`
+          let msg = p ? `Perfeito! 🙌 A ${CFG.vendas}, do nosso setor de vendas, vai continuar seu pedido da *${p.nome}* e te enviar as formas de pagamento (Pix ou link de pagamento).`
             : id === 'midia' ? 'Recebi sua mensagem! 🙌 Nossa equipe ouve/vê e te responde.'
             : 'Certo! 🙌 Vou chamar nossa equipe.';
           msg += fechado ? `\nO atendimento continua por aqui mesmo, nesta conversa, ${proximaAbertura()}.` : '\nO atendimento continua por aqui mesmo, nesta conversa, em instantes.';
