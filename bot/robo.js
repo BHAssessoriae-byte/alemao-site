@@ -225,8 +225,8 @@ for (const entry of corpo.entry || []) {
       c.ultima = agora; c.phoneId = phoneId;
       c.ativo = true; delete c.finalizado;            // conversa aberta (o nó "Finaliza atendimentos" fecha após 5 h sem resposta)
 
-      // marca como lida (os dois risquinhos azuis)
-      envia(phoneId, { messaging_product: 'whatsapp', status: 'read', message_id: m.id });
+      // NÃO marca como lida (pedido do Bruno em 17/12): a conversa continua "não lida" no WhatsApp Web/app da loja,
+      // para a Letícia e a Alessandra verem a notificação e o número de mensagens novas.
 
       // o que o cliente mandou
       let id = '', txt = '';
@@ -237,7 +237,7 @@ for (const entry of corpo.entry || []) {
       // em pausa (vendedor atendendo): só volta se o cliente pedir o menu
       if (c.pausaAte && agora < c.pausaAte) {
         if (txt === 'menu' || txt === 'robo') { delete c.pausaAte; }
-        else { saida.pop(); continue; }                     // nem marca como lida: o vendedor vê como nova
+        else { continue; }                                  // calado: o vendedor vê como nova
       }
 
       // aviso de fora do horário (no máximo 1 vez a cada 6 h)
