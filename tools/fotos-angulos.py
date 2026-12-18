@@ -32,7 +32,7 @@ def corrige_laranja(bgr, a):
     hsv[..., 0] = np.mod(hn, 180)
     return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR), med, desloc
 
-def junta(pngs, cor):
+def junta(pngs, cor, horizontal=None):
     """Foto combinada ("1611+1616"): as peças lado a lado ou uma sobre a outra (o que ficar mais quadrado)."""
     partes = []
     for png in pngs:
@@ -53,8 +53,84 @@ def junta(pngs, cor):
             gap = round(w * 0.05); H = sum(p.height for p in ps) + gap * (len(ps) - 1); c = Image.new('RGBA', (w, H), (0, 0, 0, 0)); y = 0
             for p in ps: c.paste(p, (0, y), p); y += p.height + gap
         return c
+    if horizontal is not None: return monta(horizontal)
     op = [monta(True), monta(False)]
     return min(op, key=lambda c: abs(np.log(c.width / c.height)))
+
+KIT_FOTO = '1611'   # mancal com o kit completo: correia, polia, parafusos e saquinho (as peças soltas são recortadas daqui)
+_kit = {}
+def pecas_do_kit(origem):
+    """Recorta da foto 1611 as peças soltas (tudo que não é o mancal) e guarda a posição delas em relação ao mancal."""
+    if origem in _kit: return _kit[origem]
+    png = (glob.glob(os.path.join(origem, f'alemao-{KIT_FOTO}-laranja.png')) or glob.glob(os.path.join(origem, f'alemao-{KIT_FOTO}-*.png')))[0]
+    im = cv2.imread(png, cv2.IMREAD_UNCHANGED); a = im[..., 3]
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a > 20).astype(np.uint8), 8)
+    ordem = sorted(range(1, n), key=lambda i: -st[i, 4])
+    mx, my, mw, mh, _ = st[ordem[0]]                       # a maior parte é o mancal
+    rgba = Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGRA2RGBA))
+    pecas = []
+    for i in ordem[1:]:
+        x, y, w, h, area = st[i]
+        if area < 2000: continue
+        masc = Image.fromarray(((lab == i) * 255).astype(np.uint8))
+        pedaco = Image.new('RGBA', rgba.size, (0, 0, 0, 0)); pedaco.paste(rgba, (0, 0), masc)
+        pedaco = pedaco.crop((x, y, x + w, y + h))
+        centro = x + w / 2
+        lado = 'esq' if centro < mx + mw / 2 else 'dir'
+        ref = mx if lado == 'esq' else mx + mw              # preso à borda esquerda ou direita do mancal
+        pecas.append(dict(img=pedaco, lado=lado, dx=(x - ref) / mh, dy=(y + h - (my + mh)) / mh, w=w / mh, h=h / mh))
+    _kit[origem] = pecas
+    return pecas
+
+def faixa_do_kit(origem):
+    """As peças soltas da 1611 numa faixa só, na mesma arrumação da foto original (polia e parafusos à esquerda, saquinho e correia à direita)."""
+    pecas = pecas_do_kit(origem)
+    # posições originais (em unidades da altura do mancal); o mancal da 1611 tem largura ~1,69 alturas
+    larg_mancal = 892 / 527
+    caixas = []
+    for p in pecas:
+        x = p['dx'] if p['lado'] == 'esq' else larg_mancal + p['dx']
+        caixas.append((p, x, p['dy'] - p['h']))
+    x0 = min(x for _, x, _ in caixas); x1 = max(x + p['w'] for p, x, _ in caixas)
+    y0 = min(y for _, _, y in caixas); y1 = max(y + p['h'] for p, _, y in caixas)
+    esc = 600 / (x1 - x0)
+    tela = Image.new('RGBA', (600, max(1, round((y1 - y0) * esc))), (0, 0, 0, 0))
+    for p, x, y in caixas:
+        w, h = max(1, round(p['w'] * esc)), max(1, round(p['h'] * esc))
+        im = p['img'].resize((w, h), Image.LANCZOS); tela.paste(im, (round((x - x0) * esc), round((y - y0) * esc)), im)
+    return tela
+
+def com_kit(img, origem):
+    """Põe as peças do kit na frente, embaixo do mancal (correia, polia, parafusos e saquinho), sem cobrir a peça."""
+    faixa = faixa_do_kit(origem)
+    w = round(img.width * 1.15)
+    h = round(faixa.height * w / faixa.width)
+    limite = 0.42 if img.width / img.height < 1.3 else 0.75  # vista de lado (alta e estreita) x vista larga
+    if h > img.height * limite:
+        h = round(img.height * limite); w = round(faixa.width * h / faixa.height)
+    faixa = faixa.resize((w, h), Image.LANCZOS)
+    sobe = round(h * 0.18)                                  # encosta um pouco na base, como na foto do kit
+    W = max(img.width, w); H = img.height + h - sobe
+    tela = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    tela.paste(img, ((W - img.width) // 2, 0), img)
+    tela.paste(faixa, ((W - w) // 2, img.height - sobe), faixa)
+    return tela
+
+def recorta(png, cor):
+    im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
+    if im.shape[2] == 3: im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
+    bgr, a = im[..., :3], im[..., 3]
+    if cor == 'laranja': bgr = corrige_laranja(bgr, a)[0]
+    img = Image.fromarray(cv2.cvtColor(np.dstack([bgr, a]), cv2.COLOR_BGRA2RGBA))
+    bbox = img.getchannel('A').point(lambda x: 255 if x > 8 else 0).getbbox()
+    return img.crop(bbox) if bbox else img
+
+def salva_quadrado(img, destino):
+    w, h = img.size; lado = int(max(w, h) * 1.08)
+    q = Image.new('RGBA', (lado, lado), (0, 0, 0, 0)); q.paste(img, ((lado - w) // 2, (lado - h) // 2), img)
+    q.thumbnail((LADO, LADO), Image.LANCZOS)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    q.save(destino, 'WEBP', quality=80, method=4)
 
 def processa(png, destino, cor):
     if isinstance(png, list):
@@ -122,12 +198,18 @@ def main():
         for cor, nums in cores.items():
             for i, n in enumerate(nums, 1):
                 acha = lambda k: (glob.glob(os.path.join(origem, f'alemao-{k}-{cor}.png')) or sorted(glob.glob(os.path.join(origem, f'alemao-{k}-*.png'))) or [None])[0]
-                fontes = [acha(k) for k in n.split('+')]          # "1611+1616" = duas peças na mesma foto
+                kit = n.endswith('*kit')                          # "1604*kit" = foto do mancal + peças soltas do kit (correia, polia, parafusos, saquinho)
+                fontes = [acha(k) for k in n.replace('*kit', '').split('+')]   # "1611+1616" = duas peças na mesma foto
                 if None in fontes: print('FALTA', pid, cor, n); continue
                 pasta = os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid)
                 for velho in glob.glob(os.path.join(pasta, f'{cor}-{i}-*.webp')) + glob.glob(os.path.join(pasta, f'{cor}-{i}.webp')): os.remove(velho)
                 tmp = os.path.join(pasta, f'{cor}-{i}.tmp.webp')
-                info = processa(fontes if len(fontes) > 1 else fontes[0], tmp, cor)
+                if kit:
+                    if None in fontes: print('FALTA', pid, cor, n); continue
+                    base = junta(fontes, cor, horizontal=True) if len(fontes) > 1 else recorta(fontes[0], cor)
+                    salva_quadrado(com_kit(base, origem), tmp); info = ' (com as peças do kit)'
+                else:
+                    info = processa(fontes if len(fontes) > 1 else fontes[0], tmp, cor)
                 # o nome leva a "impressão digital" da foto: foto nova = endereço novo (o navegador não mostra a antiga do cache)
                 h = hashlib.md5(open(tmp, 'rb').read()).hexdigest()[:8]
                 dest = os.path.join(pasta, f'{cor}-{i}-{h}.webp'); os.replace(tmp, dest)
