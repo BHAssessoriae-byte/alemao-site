@@ -38,6 +38,8 @@ const CFG = {
 
 // ---------- utilidades ----------
 const agoraSP = () => new Date(new Date().toLocaleString('en-US', { timeZone: CFG.fuso }));
+// Saudação conforme a hora (pedido do Bruno, 18/12): bom dia até 12h, boa tarde até 18h, boa noite depois.
+const saudacao = () => { const h = agoraSP().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
 // Páscoa (algoritmo de Meeus/Jones/Butcher) → feriados móveis
 function pascoa(ano) {
   const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4;
@@ -252,7 +254,7 @@ for (const entry of corpo.entry || []) {
       if (fechado && (!c.avisoFora || agora - c.avisoFora > CFG.avisoForaHoras * 3600e3)) {
         c.avisoFora = agora;
         const fer = feriado();
-        envia(phoneId, texto(de, 'Agradecemos a sua mensagem! 😊\n' +
+        envia(phoneId, texto(de, `${saudacao()}! Agradecemos a sua mensagem. 😊\n` +
           (fer ? `Hoje é feriado (${fer}) e não estamos disponíveis.` : 'No momento não estamos disponíveis.') +
           `\n🕗 Nosso horário de atendimento é ${CFG.horarioTexto}. Voltamos ${proximaAbertura()}.` +
           `\n\nEnquanto isso, entre no nosso site e veja as novidades em máquinas e equipamentos:\n🌐 ${CFG.site}`));
@@ -276,7 +278,7 @@ for (const entry of corpo.entry || []) {
 
       try {
         if (id === 'saudacao') {
-          envia(phoneId, menu(de, `Olá${nome ? ', ' + nome : ''}! 👋 Aqui é o assistente da *${CFG.empresa}*.`));
+          envia(phoneId, menu(de, `${saudacao()}${nome ? ', ' + nome : ''}! 👋 Aqui é o assistente da *${CFG.empresa}*.`));
         } else if (id === 'menu_catalogo') {
           envia(phoneId, documento(de, CFG.catalogoPdf, 'Catalogo Alemao Afiacao.pdf', 'Catálogo completo da Alemão Afiação 📘'));
           envia(phoneId, botoes(de, `Se preferir, veja o catálogo no site, com fotos e botão de pedido:\n${CFG.catalogoSite}`,
