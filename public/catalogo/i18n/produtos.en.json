@@ -150,17 +150,17 @@
    "modelo": "TF1",
    "preco": 2980,
    "imgs": [
-    "img/ang/tf1/laranja-1-cf355090.webp",
-    "img/ang/tf1/verde-1-ea2cf042.webp"
+    "img/ang/tf1/laranja-1-7cefb198.webp",
+    "img/ang/tf1/verde-1-b656a516.webp"
    ],
    "cores": [
     {
      "nome": "Orange",
-     "img": "img/ang/tf1/laranja-1-cf355090.webp"
+     "img": "img/ang/tf1/laranja-1-7cefb198.webp"
     },
     {
      "nome": "Green",
-     "img": "img/ang/tf1/verde-1-ea2cf042.webp"
+     "img": "img/ang/tf1/verde-1-b656a516.webp"
     }
    ],
    "giro": true
