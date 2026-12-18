@@ -32,7 +32,39 @@ def corrige_laranja(bgr, a):
     hsv[..., 0] = np.mod(hn, 180)
     return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR), med, desloc
 
+def junta(pngs, cor):
+    """Foto combinada ("1611+1616"): as peças lado a lado ou uma sobre a outra (o que ficar mais quadrado)."""
+    partes = []
+    for png in pngs:
+        im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
+        if im.shape[2] == 3: im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
+        bgr, a = im[..., :3], im[..., 3]
+        if cor == 'laranja': bgr = corrige_laranja(bgr, a)[0]
+        img = Image.fromarray(cv2.cvtColor(np.dstack([bgr, a]), cv2.COLOR_BGRA2RGBA))
+        bbox = img.getchannel('A').point(lambda x: 255 if x > 8 else 0).getbbox()
+        partes.append(img.crop(bbox) if bbox else img)
+    def monta(horiz):
+        if horiz:
+            h = max(p.height for p in partes); ps = [p.resize((round(p.width * h / p.height), h), Image.LANCZOS) for p in partes]
+            gap = round(h * 0.06); W = sum(p.width for p in ps) + gap * (len(ps) - 1); c = Image.new('RGBA', (W, h), (0, 0, 0, 0)); x = 0
+            for p in ps: c.paste(p, (x, 0), p); x += p.width + gap
+        else:
+            w = max(p.width for p in partes); ps = [p.resize((w, round(p.height * w / p.width)), Image.LANCZOS) for p in partes]
+            gap = round(w * 0.05); H = sum(p.height for p in ps) + gap * (len(ps) - 1); c = Image.new('RGBA', (w, H), (0, 0, 0, 0)); y = 0
+            for p in ps: c.paste(p, (0, y), p); y += p.height + gap
+        return c
+    op = [monta(True), monta(False)]
+    return min(op, key=lambda c: abs(np.log(c.width / c.height)))
+
 def processa(png, destino, cor):
+    if isinstance(png, list):
+        img = junta(png, cor)
+        w, h = img.size; lado = int(max(w, h) * 1.08)
+        q = Image.new('RGBA', (lado, lado), (0, 0, 0, 0)); q.paste(img, ((lado - w) // 2, (lado - h) // 2)); img = q
+        img.thumbnail((LADO, LADO), Image.LANCZOS)
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        img.save(destino, 'WEBP', quality=80, method=4)
+        return ' (foto combinada)'
     im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
     if im.shape[2] == 3: im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
     bgr, a = im[..., :3], im[..., 3]
@@ -93,10 +125,11 @@ def main():
     for pid, cores in cfg['produtos'].items():
         for cor, nums in cores.items():
             for i, n in enumerate(nums, 1):
-                achados = glob.glob(os.path.join(origem, f'alemao-{n}-{cor}.png')) or glob.glob(os.path.join(origem, f'alemao-{n}-*.png'))
-                if not achados: print('FALTA', pid, cor, n); continue
+                acha = lambda k: (glob.glob(os.path.join(origem, f'alemao-{k}-{cor}.png')) or sorted(glob.glob(os.path.join(origem, f'alemao-{k}-*.png'))) or [None])[0]
+                fontes = [acha(k) for k in n.split('+')]          # "1611+1616" = duas peças na mesma foto
+                if None in fontes: print('FALTA', pid, cor, n); continue
                 dest = os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid, f'{cor}-{i}.webp')
-                info = processa(achados[0], dest, cor)
+                info = processa(fontes if len(fontes) > 1 else fontes[0], dest, cor)
                 print(f'{pid}/{cor}-{i}.webp ← {n}{info} {os.path.getsize(dest)//1024} KB', flush=True)
     atualiza_dados(cfg)
 

@@ -1,5 +1,5 @@
 {
-  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro; a 1ª é sempre a de FRENTE (regra do Bruno, 18/12). Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js && python3 tools/wa-imagens.py. Numeração das máquinas no Drive (Bruno, 18/12): 1555-1559 A1 · 1560-1564 A4 · 1565-1569 A2 (top, controle de velocidade) · 1570-1574 A3 compacta · 1575-1579 A5. 1578 (motor aberto, pasta 'Conferir antes de publicar') fora até o OK. Eixo Mancal com Balanceador (R$ 995) = mancal + balanceador com as peças (1615-1617).",
+  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro; a 1ª é sempre a de FRENTE (regra do Bruno, 18/12). Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js && python3 tools/wa-imagens.py. Numeração das máquinas no Drive (Bruno, 18/12): 1555-1559 A1 · 1560-1564 A4 · 1565-1569 A2 (top, controle de velocidade) · 1570-1574 A3 compacta · 1575-1579 A5. 1578 (motor aberto, pasta 'Conferir antes de publicar') fora até o OK. Regras do Bruno (18/12): Eixo Mancal sem Rebolo com Balanceador (R$ 995) = kit completo, fotos combinadas 1611+1616 e 1611+1617. Eixo Mancal Simples (R$ 895) = 1606+1607 na mesma foto + ângulos coloridos 1604-1611. Balanceador de Rebolo (R$ 430) = kit 1617 até 1610. 'A+B' = duas fotos juntas numa imagem.",
   "produtos": {
     "a1": {
       "laranja": [
@@ -153,50 +153,41 @@
     },
     "balanceador": {
       "preto": [
-        "1610",
-        "1612",
+        "1617",
+        "1616",
+        "1615",
+        "1614",
         "1613",
-        "1614"
+        "1612",
+        "1610"
       ]
     },
     "eixo-mancal-a2": {
       "laranja": [
+        "1606+1607",
         "1604",
-        "1611",
         "1605",
         "1608",
         "1609",
-        "1606",
-        "1607"
+        "1611"
       ],
       "verde": [
+        "1606+1607",
         "1604",
-        "1611",
         "1605",
         "1608",
         "1609",
-        "1606",
-        "1607"
+        "1611"
       ]
     },
     "eixo-mancal-a1": {
       "laranja": [
-        "1604",
-        "1605",
-        "1608",
-        "1609",
-        "1615",
-        "1616",
-        "1617"
+        "1611+1616",
+        "1611+1617"
       ],
       "verde": [
-        "1604",
-        "1605",
-        "1608",
-        "1609",
-        "1615",
-        "1616",
-        "1617"
+        "1611+1616",
+        "1611+1617"
       ]
     }
   }
