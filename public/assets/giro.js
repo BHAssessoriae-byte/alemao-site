@@ -11,7 +11,7 @@
     en: { abrir: "Spin 360°", dica: "Drag to spin", fechar: "Close", ant: "Previous angle", prox: "Next angle", angulo: "Angle {n} of {t}", Laranja: "Orange", Verde: "Green", Preto: "Black", cor: "Color" },
     es: { abrir: "Girar 360°", dica: "Arrastra para girar", fechar: "Cerrar", ant: "Ángulo anterior", prox: "Siguiente ángulo", angulo: "Ángulo {n} de {t}", Laranja: "Naranja", Verde: "Verde", Preto: "Negro", cor: "Color" },
   }[lang] || {};
-  const COR_HEX = { laranja: "#F47A1F", verde: "#7FD400", preto: "#1a1a1a" };
+  const COR_HEX = { laranja: "#F47A1F", verde: "#7FD400", preto: "#1a1a1a", cinza: "#8a8f94" };
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 

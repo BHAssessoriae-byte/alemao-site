@@ -34,8 +34,11 @@ def corrige_laranja(bgr, a):
 
 def junta(pngs, cor, horizontal=None):
     """Foto combinada ("1611+1616"): as peças lado a lado ou uma sobre a outra (o que ficar mais quadrado)."""
-    partes = []
+    partes = []; fatores = []
     for png in pngs:
+        fator = 1.0
+        if isinstance(png, tuple): png, fator = png
+        fatores.append(fator)
         im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
         if im.shape[2] == 3: im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
         bgr, a = im[..., :3], im[..., 3]
@@ -45,9 +48,10 @@ def junta(pngs, cor, horizontal=None):
         partes.append(img.crop(bbox) if bbox else img)
     def monta(horiz):
         if horiz:
-            h = max(p.height for p in partes); ps = [p.resize((round(p.width * h / p.height), h), Image.LANCZOS) for p in partes]
+            h = max(p.height for p in partes)
+            ps = [p.resize((round(p.width * h * f / p.height), round(h * f)), Image.LANCZOS) for p, f in zip(partes, fatores)]
             gap = round(h * 0.06); W = sum(p.width for p in ps) + gap * (len(ps) - 1); c = Image.new('RGBA', (W, h), (0, 0, 0, 0)); x = 0
-            for p in ps: c.paste(p, (x, 0), p); x += p.width + gap
+            for p in ps: c.paste(p, (x, h - p.height), p); x += p.width + gap   # todas apoiadas na mesma linha do chão
         else:
             w = max(p.width for p in partes); ps = [p.resize((w, round(p.height * w / p.width)), Image.LANCZOS) for p in partes]
             gap = round(w * 0.05); H = sum(p.height for p in ps) + gap * (len(ps) - 1); c = Image.new('RGBA', (w, H), (0, 0, 0, 0)); y = 0
@@ -206,7 +210,9 @@ def main():
             for i, n in enumerate(nums, 1):
                 acha = lambda k: (glob.glob(os.path.join(origem, f'alemao-{k}-{cor}.png')) or sorted(glob.glob(os.path.join(origem, f'alemao-{k}-*.png'))) or [None])[0]
                 kit = n.endswith('*kit')                          # "1604*kit" = foto do mancal + peças soltas do kit (correia, polia, parafusos, saquinho)
-                fontes = [acha(k) for k in n.replace('*kit', '').split('+')]   # "1611+1616" = duas peças na mesma foto
+                partes = n.replace('*kit', '').split('+')                 # "1611+1616" = duas peças na mesma foto
+                fontes = [acha(k.split('%')[0]) for k in partes]
+                fat = [int(k.split('%')[1]) / 100 if '%' in k else 1.0 for k in partes]
                 if None in fontes: print('FALTA', pid, cor, n); continue
                 pasta = os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid)
                 for velho in glob.glob(os.path.join(pasta, f'{cor}-{i}-*.webp')) + glob.glob(os.path.join(pasta, f'{cor}-{i}.webp')): os.remove(velho)
@@ -216,7 +222,7 @@ def main():
                     base = junta(fontes, cor, horizontal=True) if len(fontes) > 1 else recorta(fontes[0], cor)
                     salva_quadrado(com_kit(base, origem), tmp); info = ' (com as peças do kit)'
                 else:
-                    info = processa(fontes if len(fontes) > 1 else fontes[0], tmp, cor)
+                    info = processa([(f, x) for f, x in zip(fontes, fat)] if len(fontes) > 1 else fontes[0], tmp, cor)
                 # o nome leva a "impressão digital" da foto: foto nova = endereço novo (o navegador não mostra a antiga do cache)
                 h = hashlib.md5(open(tmp, 'rb').read()).hexdigest()[:8]
                 dest = os.path.join(pasta, f'{cor}-{i}-{h}.webp'); os.replace(tmp, dest)

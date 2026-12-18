@@ -150,18 +150,20 @@
    "modelo": "TF1",
    "preco": 2980,
    "imgs": [
-    "img/p06-1.webp"
+    "img/ang/tf1/laranja-1-cf355090.webp",
+    "img/ang/tf1/verde-1-ea2cf042.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p06-1.webp"
+     "img": "img/ang/tf1/laranja-1-cf355090.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p06-1-verde.webp"
+     "img": "img/ang/tf1/verde-1-ea2cf042.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "tf2",
@@ -236,19 +238,20 @@
    "nome": "Alinhador de Bico de Alicate e Tesoura",
    "preco": 110,
    "imgs": [
-    "img/p10-1.webp",
-    "img/p10-1-verde.webp"
+    "img/ang/alinhador/laranja-1-1ac4135c.webp",
+    "img/ang/alinhador/verde-1-e44b96fd.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p10-1.webp"
+     "img": "img/ang/alinhador/laranja-1-1ac4135c.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p10-1-verde.webp"
+     "img": "img/ang/alinhador/verde-1-e44b96fd.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "tirador-folga",
@@ -301,19 +304,20 @@
    "nome": "Jig de Faca para Afiação de Facas",
    "preco": 470,
    "imgs": [
-    "img/p21-1-v.webp",
-    "img/p21-2-v.webp"
+    "img/ang/jig-faca/laranja-1-f8470eea.webp",
+    "img/ang/jig-faca/verde-1-9713f138.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p21-1-v.webp"
+     "img": "img/ang/jig-faca/laranja-1-f8470eea.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p21-2-v.webp"
+     "img": "img/ang/jig-faca/verde-1-9713f138.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "martelo-bola",
@@ -358,8 +362,10 @@
    "preco": 350,
    "destaque": "Motor de bomba d'água · ½ CV · 3450 RPM",
    "imgs": [
-    "img/p30-1.webp"
-   ]
+    "img/ang/motor/cinza-1-042f0a89.webp",
+    "img/ang/motor/cinza-2-0c1df3e7.webp"
+   ],
+   "giro": true
   },
   {
    "id": "rampa-laminacao",
@@ -369,19 +375,20 @@
    "preco": 260,
    "destaque": "Com regulagem",
    "imgs": [
-    "img/p13-2.webp",
-    "img/p13-1.webp"
+    "img/ang/rampa-laminacao/laranja-1-da2da2a0.webp",
+    "img/ang/rampa-laminacao/verde-1-3e56dd3a.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p13-2.webp"
+     "img": "img/ang/rampa-laminacao/laranja-1-da2da2a0.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p13-1.webp"
+     "img": "img/ang/rampa-laminacao/verde-1-3e56dd3a.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "rampa-fio",
@@ -390,19 +397,20 @@
    "nome": "Rampa de Fio",
    "preco": 260,
    "imgs": [
-    "img/p14-2.webp",
-    "img/p14-1.webp"
+    "img/ang/rampa-fio/laranja-1-1c534fbf.webp",
+    "img/ang/rampa-fio/verde-1-24023670.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p14-2.webp"
+     "img": "img/ang/rampa-fio/laranja-1-1c534fbf.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p14-1.webp"
+     "img": "img/ang/rampa-fio/verde-1-24023670.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "balanceador",
@@ -450,19 +458,20 @@
    "preco": 760,
    "servePara": "Modelo A1",
    "imgs": [
-    "img/p18-1.webp",
-    "img/p18-1-verde.webp"
+    "img/ang/kit-rampa-completo/laranja-1-f6a35821.webp",
+    "img/ang/kit-rampa-completo/verde-1-3cd3742c.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p18-1.webp"
+     "img": "img/ang/kit-rampa-completo/laranja-1-f6a35821.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p18-1-verde.webp"
+     "img": "img/ang/kit-rampa-completo/verde-1-3cd3742c.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "kit-rampa-simples",
@@ -472,19 +481,20 @@
    "preco": 560,
    "servePara": "Modelo A2",
    "imgs": [
-    "img/p19-1.webp",
-    "img/p19-1-verde.webp"
+    "img/ang/kit-rampa-simples/laranja-1-0543c89d.webp",
+    "img/ang/kit-rampa-simples/verde-1-0fc83cd0.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p19-1.webp"
+     "img": "img/ang/kit-rampa-simples/laranja-1-0543c89d.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p19-1-verde.webp"
+     "img": "img/ang/kit-rampa-simples/verde-1-0fc83cd0.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "braco-articulado",
@@ -527,8 +537,10 @@
    "nome": "Flange Balanceadora",
    "preco": 125,
    "imgs": [
-    "img/p26-1.webp"
-   ]
+    "img/ang/flange-balanceadora/preto-1-df5cb46e.webp",
+    "img/ang/flange-balanceadora/preto-2-6a3deb5c.webp"
+   ],
+   "giro": true
   },
   {
    "id": "flange-centralizadora",
@@ -537,8 +549,10 @@
    "nome": "Flange Centralizadora",
    "preco": 85,
    "imgs": [
-    "img/p27-1.webp"
-   ]
+    "img/ang/flange-centralizadora/preto-1-c624fd04.webp",
+    "img/ang/flange-centralizadora/preto-2-675ae848.webp"
+   ],
+   "giro": true
   },
   {
    "id": "polia-motor",
@@ -547,8 +561,10 @@
    "nome": "Polia do Motor",
    "preco": 55,
    "imgs": [
-    "img/p28-1.webp"
-   ]
+    "img/ang/polia-motor/preto-1-367c18a4.webp",
+    "img/ang/polia-motor/preto-2-2a0e6dc9.webp"
+   ],
+   "giro": true
   },
   {
    "id": "polia-motor-controle",

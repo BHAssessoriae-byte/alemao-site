@@ -1,5 +1,5 @@
 {
-  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro; a 1ª é sempre a de FRENTE (regra do Bruno, 18/12). Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js && python3 tools/wa-imagens.py. Numeração das máquinas no Drive (Bruno, 18/12): 1555-1559 A1 · 1560-1564 A4 · 1565-1569 A2 (top, controle de velocidade) · 1570-1574 A3 compacta · 1575-1579 A5. 1578 (motor aberto, pasta 'Conferir antes de publicar') fora até o OK. Regras do Bruno (18/12): Eixo Mancal sem Rebolo com Balanceador (R$ 995) = kit completo, fotos combinadas 1611+1616 e 1611+1617. Eixo Mancal Simples (R$ 895) = 1ª foto o kit completo (1611); as outras (1604-1609, 1606+1607) sempre com as peças do kit junto (correia, polia, parafusos, saquinho) — '*kit' cola as peças recortadas da 1611. Balanceador de Rebolo (R$ 430) = kit 1617 até 1610. 'A+B' = duas fotos juntas numa imagem.",
+  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro; a 1ª é sempre a de FRENTE (regra do Bruno, 18/12). Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js && python3 tools/wa-imagens.py. Numeração das máquinas no Drive (Bruno, 18/12): 1555-1559 A1 · 1560-1564 A4 · 1565-1569 A2 (top, controle de velocidade) · 1570-1574 A3 compacta · 1575-1579 A5. 1578 (motor aberto, pasta 'Conferir antes de publicar') fora até o OK. Regras do Bruno (18/12): Eixo Mancal sem Rebolo com Balanceador (R$ 995) = kit completo, fotos combinadas 1611+1616 e 1611+1617. Eixo Mancal Simples (R$ 895) = 1ª foto o kit completo (1611); as outras (1604-1609, 1606+1607) sempre com as peças do kit junto (correia, polia, parafusos, saquinho) — '*kit' cola as peças recortadas da 1611. Balanceador de Rebolo (R$ 430) = kit 1617 até 1610. 'A+B' = duas fotos juntas numa imagem. Lote 2 (18/12, mapeamento sugerido e aprovado pelo Bruno): TF1 = 1666 + cintas/lixas 1667 juntas; 1643-1646 alinhador; 1647-1652 rampas (1647-1650 de fio, 1651-1652 laminação: A CONFIRMAR a divisão); 1654 + suporte com iluminação 1638-1642 = kit rampa completo; 1656-1658 kit simples; 1659-1660 jig de faca; 1633-1637 motor (pasta 'conferir tensão'); 1629-1632 polia do motor; 1623-1626 flange centralizadora e 1627-1628 balanceadora (A CONFIRMAR). TF2 sem foto nova. 1655 (pasta 'Conferir') fora.",
   "produtos": {
     "a1": {
       "laranja": [
@@ -188,6 +188,125 @@
       "verde": [
         "1611+1616",
         "1611+1617"
+      ]
+    },
+    "tf1": {
+      "laranja": [
+        "1666+1667%55",
+        "1666"
+      ],
+      "verde": [
+        "1666+1667%55",
+        "1666"
+      ]
+    },
+    "alinhador": {
+      "laranja": [
+        "1643",
+        "1646",
+        "1644",
+        "1645"
+      ],
+      "verde": [
+        "1643",
+        "1646",
+        "1644",
+        "1645"
+      ]
+    },
+    "rampa-fio": {
+      "laranja": [
+        "1649",
+        "1650",
+        "1647",
+        "1648"
+      ],
+      "verde": [
+        "1649",
+        "1650",
+        "1647",
+        "1648"
+      ]
+    },
+    "rampa-laminacao": {
+      "laranja": [
+        "1651",
+        "1652"
+      ],
+      "verde": [
+        "1651",
+        "1652"
+      ]
+    },
+    "kit-rampa-completo": {
+      "laranja": [
+        "1654",
+        "1638",
+        "1639",
+        "1640",
+        "1641",
+        "1642"
+      ],
+      "verde": [
+        "1654",
+        "1638",
+        "1639",
+        "1640",
+        "1641",
+        "1642"
+      ]
+    },
+    "kit-rampa-simples": {
+      "laranja": [
+        "1656",
+        "1657",
+        "1658"
+      ],
+      "verde": [
+        "1656",
+        "1657",
+        "1658"
+      ]
+    },
+    "jig-faca": {
+      "laranja": [
+        "1659",
+        "1660"
+      ],
+      "verde": [
+        "1659",
+        "1660"
+      ]
+    },
+    "motor": {
+      "cinza": [
+        "1635",
+        "1633",
+        "1634",
+        "1636",
+        "1637"
+      ]
+    },
+    "polia-motor": {
+      "preto": [
+        "1632",
+        "1629",
+        "1630",
+        "1631"
+      ]
+    },
+    "flange-centralizadora": {
+      "preto": [
+        "1623",
+        "1626",
+        "1624",
+        "1625"
+      ]
+    },
+    "flange-balanceadora": {
+      "preto": [
+        "1627",
+        "1628"
       ]
     }
   }
