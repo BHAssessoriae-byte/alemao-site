@@ -1736,6 +1736,14 @@
   "Versão de {data}": [
    "Version of {data}",
    "Versión del {data}"
+  ],
+  "Girar 360°": [
+   "Spin 360°",
+   "Girar 360°"
+  ],
+  "Ver {nome} em 360°": [
+   "See {nome} in 360°",
+   "Ver {nome} en 360°"
   ]
  }
 }

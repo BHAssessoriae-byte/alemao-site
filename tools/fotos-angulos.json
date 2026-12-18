@@ -1,0 +1,195 @@
+{
+  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro. Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js. Mapeamento confirmado pelo Bruno em 17/12/2026. Fora (pasta 'Conferir antes de publicar'): 1565, 1570, 1578. 1557 ficou de fora por repetir o ângulo da 1556. 1566 (frente com painel digital) A CONFIRMAR. Eixo Mancal com Balanceador (R$ 995) = fotos do mancal + balanceador com as peças (1615-1617), pedido do Bruno em 17/12.",
+  "produtos": {
+    "a1": {
+      "laranja": [
+        "1555",
+        "1559",
+        "1558"
+      ],
+      "verde": [
+        "1555",
+        "1559",
+        "1558"
+      ]
+    },
+    "a2": {
+      "laranja": [
+        "1567",
+        "1569",
+        "1568"
+      ],
+      "verde": [
+        "1567",
+        "1569",
+        "1568"
+      ]
+    },
+    "a4": {
+      "laranja": [
+        "1560",
+        "1556",
+        "1561",
+        "1562",
+        "1563",
+        "1564"
+      ],
+      "verde": [
+        "1560",
+        "1556",
+        "1561",
+        "1562",
+        "1563",
+        "1564"
+      ]
+    },
+    "a3": {
+      "laranja": [
+        "1571",
+        "1574",
+        "1573"
+      ],
+      "verde": [
+        "1571",
+        "1574",
+        "1573"
+      ]
+    },
+    "a5": {
+      "laranja": [
+        "1576",
+        "1575",
+        "1579",
+        "1577"
+      ],
+      "verde": [
+        "1576",
+        "1575",
+        "1579",
+        "1577"
+      ]
+    },
+    "guilhotina": {
+      "laranja": [
+        "1580",
+        "1581"
+      ],
+      "verde": [
+        "1580",
+        "1581"
+      ]
+    },
+    "tirador-folga": {
+      "laranja": [
+        "1598",
+        "1596",
+        "1599",
+        "1597"
+      ],
+      "verde": [
+        "1598",
+        "1596",
+        "1599",
+        "1597"
+      ]
+    },
+    "tirador-folga-3x1": {
+      "laranja": [
+        "1594",
+        "1592",
+        "1593",
+        "1595"
+      ],
+      "verde": [
+        "1594",
+        "1592",
+        "1593",
+        "1595"
+      ]
+    },
+    "braco-articulado": {
+      "laranja": [
+        "1603",
+        "1602",
+        "1601",
+        "1600"
+      ],
+      "verde": [
+        "1603",
+        "1602",
+        "1601",
+        "1600"
+      ]
+    },
+    "dressador-lima": {
+      "preto": [
+        "1582",
+        "1583",
+        "1584",
+        "1585"
+      ]
+    },
+    "bloquinho-dressador": {
+      "preto": [
+        "1586",
+        "1589"
+      ]
+    },
+    "dressador-d91": {
+      "preto": [
+        "1587",
+        "1590",
+        "1591",
+        "1588"
+      ]
+    },
+    "balanceador": {
+      "preto": [
+        "1610",
+        "1612",
+        "1613",
+        "1614"
+      ]
+    },
+    "eixo-mancal-a2": {
+      "laranja": [
+        "1604",
+        "1611",
+        "1605",
+        "1608",
+        "1609",
+        "1606",
+        "1607"
+      ],
+      "verde": [
+        "1604",
+        "1611",
+        "1605",
+        "1608",
+        "1609",
+        "1606",
+        "1607"
+      ]
+    },
+    "eixo-mancal-a1": {
+      "laranja": [
+        "1604",
+        "1605",
+        "1608",
+        "1609",
+        "1615",
+        "1616",
+        "1617"
+      ],
+      "verde": [
+        "1604",
+        "1605",
+        "1608",
+        "1609",
+        "1615",
+        "1616",
+        "1617"
+      ]
+    }
+  }
+}

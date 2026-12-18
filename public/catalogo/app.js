@@ -21,9 +21,10 @@ function mensagem(p, variante, cor){
   return PRM && window.PROMO_ATIVA ? base + "\n" + fmt(p.tipo === "maquina" ? PRM.msg : PRM.msgPix, { pix: brl(pixDe(variante ? variante.preco : p.preco)), n: PRM.parcelas }) : base;
 }
 
+const ICO360 = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>`;
 function card(p){
   const el = document.createElement("article");
-  el.className = "card " + p.tipo; el.dataset.busca = sem([p.nome, p.modelo || "", p.servePara || "", p.destaque || "", ...(p.variantes || []).map(v => v.nome)].join(" "));
+  el.className = "card " + p.tipo; if (p.cores) el.dataset.cor = p.cores[0].nome; el.dataset.busca = sem([p.nome, p.modelo || "", p.servePara || "", p.destaque || "", ...(p.variantes || []).map(v => v.nome)].join(" "));
   const med = p.medidas ? `<div class="medidas">
       <span>${UI.altura} <b>${p.medidas.altura}</b></span><span>${UI.largura} <b>${p.medidas.largura}</b></span><span>${UI.comprimento} <b>${p.medidas.comprimento}</b></span></div>` : "";
   const cores = p.imgs.length > 1 ? `<div class="cores">${p.imgs.map((s,i)=>`<button type="button" aria-label="${p.cores ? fmt(UI.corDe, { cor: p.cores[i].nome }) : fmt(UI.verFoto, { n: i + 1 })}"${p.cores ? ` title="${p.cores[i].nome}"` : ""} class="${i?"":"ativo"}" style="background-image:url('${s}')" data-i="${i}"></button>`).join("")}</div>` : "";
@@ -32,6 +33,7 @@ function card(p){
     <div class="foto">
       ${p.modelo ? `<span class="selo">${p.modelo}</span>` : ""}
       <img src="${p.imgs[0]}" alt="${p.nome}" loading="lazy" decoding="async">
+      ${p.giro ? `<button type="button" class="giro-btn" data-giro="${p.id}" data-giro-nome="${p.nome}" aria-label="${fmt(UI.girarDe || "{nome} 360°", { nome: p.nome })}">${ICO360}<span>${UI.girar || "360°"}</span></button>` : ""}
       ${cores}
     </div>
     <div class="info">
@@ -48,7 +50,7 @@ function card(p){
   let corSel = p.cores ? p.cores[0].nome : null, varSel = null;
   el.querySelectorAll(".cores button").forEach(b => b.addEventListener("click", () => {
     el.querySelectorAll(".cores button").forEach(x => x.classList.toggle("ativo", x === b));
-    if (p.cores) { corSel = p.cores[+b.dataset.i].nome; el.querySelector(".cor-nome").textContent = corSel; el.querySelector(".pedir").href = waLink(mensagem(p, varSel, corSel)); }
+    if (p.cores) { corSel = p.cores[+b.dataset.i].nome; el.dataset.cor = corSel; el.querySelector(".cor-nome").textContent = corSel; el.querySelector(".pedir").href = waLink(mensagem(p, varSel, corSel)); }
     img.classList.add("troca");
     setTimeout(() => { img.src = p.imgs[+b.dataset.i]; img.onload = () => img.classList.remove("troca"); }, 160);
   }));

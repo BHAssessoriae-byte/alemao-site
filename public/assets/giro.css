@@ -1,0 +1,50 @@
+/* Giro 360° · Alemão Afiação */
+.giro-btn{position:absolute;right:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:7px 11px 7px 9px;border:0;border-radius:999px;background:rgba(10,10,10,.82);color:#fff;font:600 12px/1 inherit;font-family:inherit;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .25s,background .25s}
+.giro-btn:hover,.giro-btn:focus-visible{transform:translateY(-2px);background:var(--laranja,#F47A1F)}
+.giro-btn svg{width:16px;height:16px;flex:none;animation:giro-icone 3.2s linear infinite}
+@keyframes giro-icone{0%,60%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.giro-btn svg{animation:none}}
+
+html.giro-aberto{overflow:hidden}
+.giro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+.giro.aberto{opacity:1}
+.giro[hidden]{display:none}
+.giro__fundo{position:absolute;inset:0;background:rgba(8,8,8,.86);backdrop-filter:blur(4px)}
+.giro__caixa{position:relative;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;background:#fff;color:#141414;border-radius:20px;padding:14px 14px 10px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.giro.aberto .giro__caixa{transform:none}
+.giro__topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 0 6px}
+.giro__nome{font-size:16px;line-height:1.25}
+.giro__x{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:#f1f1f1;color:#141414;font-size:16px;cursor:pointer}
+.giro__x:hover,.giro__x:focus-visible{background:#141414;color:#fff}
+.giro__palco{position:relative;aspect-ratio:1/1;max-height:min(68vh,640px);width:100%;margin:0 auto;border-radius:14px;background:radial-gradient(circle at 50% 45%,#ffffff 0,#f3f3f3 55%,#e6e6e6 100%);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;perspective:1400px}
+.giro__palco:focus-visible{box-shadow:0 0 0 3px var(--laranja,#F47A1F) inset}
+.giro__palco.arrastando{cursor:grabbing}
+.giro__fotos{position:absolute;inset:0;--incl:0deg;transform:rotateY(var(--incl));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.giro__palco.arrastando .giro__fotos{transition:transform .08s linear}
+.giro__fotos img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;opacity:0;transform:scale(.985);transition:opacity .35s,transform .45s;filter:drop-shadow(0 22px 22px rgba(0,0,0,.28));pointer-events:none}
+.giro__fotos img.rapido{transition:opacity .14s,transform .2s}
+.giro__fotos img.on{opacity:1;transform:none}
+.giro__dica{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(20,20,20,.78);color:#fff;font-size:13px;font-weight:600;pointer-events:none;transition:opacity .4s}
+.giro__dica.some{opacity:0}
+.giro__mao{display:inline-block;font-size:16px;animation:giro-mao 1.6s ease-in-out infinite}
+@keyframes giro-mao{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.giro__seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#141414;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.giro__seta:hover,.giro__seta:focus-visible{background:#141414;color:#fff}
+.giro__seta--ant{left:10px}.giro__seta--prox{right:10px}
+.giro__barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 4px}
+.giro__pontos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.giro__pontos::-webkit-scrollbar{display:none}
+.giro__pontos button{flex:none;width:58px;height:58px;padding:3px;border:2px solid transparent;border-radius:10px;background:#f3f3f3;cursor:pointer}
+.giro__pontos button img{width:100%;height:100%;object-fit:contain}
+.giro__pontos button[aria-selected="true"]{border-color:var(--laranja,#F47A1F);background:#fff}
+.giro__cores{display:flex;gap:10px}
+.giro__cores button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 2px #d9d9d9;cursor:pointer}
+.giro__cores button[aria-pressed="true"]{box-shadow:0 0 0 2px #141414}
+.giro__status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:600px){
+  .giro{padding:0;place-items:end center}
+  .giro__caixa{border-radius:20px 20px 0 0;padding:10px 10px 14px}
+  .giro__palco{max-height:62vh}
+  .giro__seta{width:38px;height:38px;font-size:24px}
+  .giro__pontos button{width:50px;height:50px}
+}

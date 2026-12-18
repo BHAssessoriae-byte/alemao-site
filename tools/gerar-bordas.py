@@ -31,14 +31,17 @@ def contorno(im: Image.Image) -> Image.Image:
     return Image.alpha_composite(branco, base)
 
 n = 0
-for f in sorted(ORIG.glob("*.webp")):
-    d = DEST / f.name
+# fotos da pasta img/ e dos ângulos (img/ang/<produto>/<cor>-<n>.webp, só a 1ª de cada cor é usada no catálogo/PDF)
+fotos = sorted(ORIG.glob("*.webp")) + sorted(ORIG.glob("ang/*/*-1.webp"))
+for f in fotos:
+    d = DEST / f.relative_to(ORIG)
     if d.exists() and d.stat().st_mtime >= f.stat().st_mtime:
         continue
-    contorno(Image.open(f)).save(d, "WEBP", quality=88, method=6)
+    d.parent.mkdir(parents=True, exist_ok=True)
+    contorno(Image.open(f)).save(d, "WEBP", quality=88, method=4)
     n += 1
 # remove versões com borda de fotos que não existem mais
-for d in DEST.glob("*.webp"):
-    if not (ORIG / d.name).exists():
+for d in DEST.rglob("*.webp"):
+    if not (ORIG / d.relative_to(DEST)).exists():
         d.unlink()
 print(f"bordas: {n} foto(s) gerada(s) em {DEST.relative_to(RAIZ)}")

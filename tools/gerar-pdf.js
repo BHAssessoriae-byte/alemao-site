@@ -19,9 +19,10 @@ const pastaPdf = path.join(raiz, "tools/.pdf-img"); fs.mkdirSync(pastaPdf, { rec
 const listaPdf = [];
 const achatar = (orig, nome, cor, sombra) => { const d = path.join(pastaPdf, nome), l = [orig, d, cor, sombra].join("\t"); if (!listaPdf.includes(l)) listaPdf.push(l); return "file://" + d; };
 // máquinas: contorno branco sobre o cartão escuro; equipamentos/peças: quadrado branco
+const nomeFoto = s => s.replace(/^img\//, "").replace(/\//g, "_").replace(/\.\w+$/, ".jpg"); // img/ang/a1/laranja-1.webp → ang_a1_laranja-1.jpg (nome único)
 const img = (s, borda) => borda
-  ? achatar(path.join(dir, s.replace("img/", "img/borda/")), "m-" + path.basename(s).replace(/\.\w+$/, ".jpg"), "#171717", "0.55")
-  : achatar(path.join(dir, s), "p-" + path.basename(s).replace(/\.\w+$/, ".jpg"), "#FFFFFF", "0.25");
+  ? achatar(path.join(dir, s.replace("img/", "img/borda/")), "m-" + nomeFoto(s), "#171717", "0.55")
+  : achatar(path.join(dir, s), "p-" + nomeFoto(s), "#FFFFFF", "0.25");
 // Promoção (config.json → promo): entra no PDF enquanto não passou da data final. Depois do fim, rodar de novo: node tools/atualizar.js
 const hojeSP = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
 const PR = C0.promo && hojeSP <= C0.promo.fim ? C0.promo : null;

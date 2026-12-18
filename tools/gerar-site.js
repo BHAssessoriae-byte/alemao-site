@@ -65,7 +65,7 @@ const UI_SITE = {
 };
 const UI_CAT = {
   altura: "Altura", largura: "Largura", comprimento: "Comprimento",
-  corDe: "Cor {cor}", verFoto: "Ver foto {n}", servePara: "Serve para:", cor: "Cor:", disponivel: "disponível em laranja e verde",
+  corDe: "Cor {cor}", verFoto: "Ver foto {n}", girar: "Girar 360°", girarDe: "Ver {nome} em 360°", servePara: "Serve para:", cor: "Cor:", disponivel: "disponível em laranja e verde",
   pedir: "Pedir no WhatsApp", tudo: "Tudo", itens: "itens", item: "item",
   msgMaquina: "Olá! Vi no catálogo online e tenho interesse na *{nome}*{cor} ({preco}).",
   msgEquip: "Olá! Vi no catálogo online e quero o equipamento *{nome}*{cor} ({preco}).",
@@ -124,6 +124,10 @@ function gerarIdioma(lang) {
     return path.relative(path.join(raiz, "public"), dst);
   };
 
+  // ---- Botão "Girar 360°" (fotos em vários ângulos: tools/fotos-angulos.json → public/catalogo/img/ang/giro.json)
+  const ICO360 = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>`;
+  const btnGiro = p => p.giro ? `<button type="button" class="giro-btn" data-giro="${p.id}" data-giro-nome="${esc(t(p.nome))}" aria-label="${esc(fmt(t("Ver {nome} em 360°"), { nome: t(p.nome) }))}">${ICO360}<span>${t("Girar 360°")}</span></button>` : "";
+
   // ---- Cards de máquinas
   const cardMaq = (p, i) => {
     const cores = p.cores || [];
@@ -133,7 +137,7 @@ function gerarIdioma(lang) {
     return `<article class="maq rv" data-cat="${p.cat}" data-id="${p.id}"${cores.length ? ` data-cor="${cores[0].nome}"` : ""} style="--i:${i % 3}">
         <span class="maq__num">[${String(i + 1).padStart(2, "0")}]</span>
         ${p.modelo ? `<span class="maq__selo">${esc(p.modelo)}</span>` : ""}
-        <div class="maq__foto"><img src="${img(foto)}" alt="${esc(t(p.nome))}" loading="lazy" decoding="async"></div>
+        <div class="maq__foto"><img src="${img(foto)}" alt="${esc(t(p.nome))}" loading="lazy" decoding="async">${btnGiro(p)}</div>
         <div class="maq__corpo">
           <h3>${esc(t(p.nome))}</h3>
           ${p.destaque ? `<div class="maq__extra">${esc(t(p.destaque))}</div>` : ""}
@@ -154,7 +158,7 @@ function gerarIdioma(lang) {
       `<button type="button" aria-pressed="${j === 0}" aria-label="${t(c.nome)}" title="${t(c.nome)}" data-cor="${c.nome}" data-img="${img(c.img)}" data-wa="${esc(wa(msgPeca(p, c.nome)))}" style="--c:${corHex[c.nome]}"></button>`).join("")}<b class="peca__cor-nome">${t(p.cores[0].nome)}</b></div>` : "";
   const busca = p => [...new Set([p.nome, p.servePara, p.destaque, t(p.nome), t(p.servePara), t(p.destaque)].filter(Boolean))].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const cardPeca = (p, i) => `<article class="peca rv" data-tipo="${p.tipo}"${p.cores ? ` data-cor="${p.cores[0].nome}"` : ""} data-busca="${esc(busca(p))}"${i >= 10 ? " data-extra hidden" : ""} style="--i:${i % 4}">
-        <div class="peca__foto"><img src="${img(p.cores ? p.cores[0].img : p.imgs[0])}" alt="${esc(t(p.nome))}" loading="lazy" decoding="async"></div>
+        <div class="peca__foto"><img src="${img(p.cores ? p.cores[0].img : p.imgs[0])}" alt="${esc(t(p.nome))}" loading="lazy" decoding="async">${btnGiro(p)}</div>
         <div class="peca__corpo">
           <h3>${esc(t(p.nome))}</h3>
           ${p.destaque ? `<div class="serve">${esc(t(p.destaque))}</div>` : ""}
