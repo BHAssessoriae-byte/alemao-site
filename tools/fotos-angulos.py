@@ -100,20 +100,27 @@ def faixa_do_kit(origem):
         im = p['img'].resize((w, h), Image.LANCZOS); tela.paste(im, (round((x - x0) * esc), round((y - y0) * esc)), im)
     return tela
 
-def com_kit(img, origem):
-    """Põe as peças do kit na frente, embaixo do mancal (correia, polia, parafusos e saquinho), sem cobrir a peça."""
-    faixa = faixa_do_kit(origem)
-    w = round(img.width * 1.15)
-    h = round(faixa.height * w / faixa.width)
-    limite = 0.42 if img.width / img.height < 1.3 else 0.75  # vista de lado (alta e estreita) x vista larga
-    if h > img.height * limite:
-        h = round(img.height * limite); w = round(faixa.width * h / faixa.height)
-    faixa = faixa.resize((w, h), Image.LANCZOS)
-    sobe = round(h * 0.18)                                  # encosta um pouco na base, como na foto do kit
-    W = max(img.width, w); H = img.height + h - sobe
+def com_kit(img, origem, altura_mancal=None):
+    """Põe as peças do kit embaixo do mancal, sem encostar nele, no tamanho proporcional real:
+    a escala vem da altura do mancal (na foto 1611 as peças estão na mesma foto do mancal, então a proporção é a verdadeira)."""
+    pecas = pecas_do_kit(origem)
+    mh = altura_mancal or img.height                         # altura de UM mancal nesta foto
+    larg_mancal = 892 / 527                                  # largura do mancal da 1611 em alturas (para a arrumação original)
+    caixas = []
+    for p in pecas:
+        x = p['dx'] if p['lado'] == 'esq' else larg_mancal + p['dx']
+        caixas.append((p, x * mh, (p['dy'] - p['h']) * mh, max(1, round(p['w'] * mh)), max(1, round(p['h'] * mh))))
+    x0 = min(c[1] for c in caixas); x1 = max(c[1] + c[3] for c in caixas)
+    y0 = min(c[2] for c in caixas); y1 = max(c[2] + c[4] for c in caixas)
+    fw, fh = round(x1 - x0), round(y1 - y0)
+    faixa = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+    for p, x, y, w, h in caixas:
+        im = p['img'].resize((w, h), Image.LANCZOS); faixa.paste(im, (round(x - x0), round(y - y0)), im)
+    vao = round(mh * 0.04)                                   # espaço entre o mancal e as peças (não ficam por cima)
+    W = max(img.width, fw); H = img.height + vao + fh
     tela = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     tela.paste(img, ((W - img.width) // 2, 0), img)
-    tela.paste(faixa, ((W - w) // 2, img.height - sobe), faixa)
+    tela.paste(faixa, ((W - fw) // 2, img.height + vao), faixa)
     return tela
 
 def recorta(png, cor):
