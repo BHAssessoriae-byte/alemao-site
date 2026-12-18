@@ -32,7 +32,7 @@ def contorno(im: Image.Image) -> Image.Image:
 
 n = 0
 # fotos da pasta img/ e dos ângulos (img/ang/<produto>/<cor>-<n>.webp, só a 1ª de cada cor é usada no catálogo/PDF)
-fotos = sorted(ORIG.glob("*.webp")) + sorted(ORIG.glob("ang/*/*-1.webp"))
+fotos = sorted(ORIG.glob("*.webp")) + sorted(ORIG.glob("ang/*/*-1-*.webp"))
 for f in fotos:
     d = DEST / f.relative_to(ORIG)
     if d.exists() and d.stat().st_mtime >= f.stat().st_mtime:

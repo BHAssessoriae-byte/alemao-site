@@ -42,17 +42,17 @@
     "comprimento": 46
    },
    "imgs": [
-    "img/ang/a1/laranja-1.webp",
-    "img/ang/a1/verde-1.webp"
+    "img/ang/a1/laranja-1-85dc1724.webp",
+    "img/ang/a1/verde-1-dd02fe08.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/a1/laranja-1.webp"
+     "img": "img/ang/a1/laranja-1-85dc1724.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/a1/verde-1.webp"
+     "img": "img/ang/a1/verde-1-dd02fe08.webp"
     }
    ],
    "giro": true
@@ -71,17 +71,17 @@
     "comprimento": 46
    },
    "imgs": [
-    "img/ang/a2/laranja-1.webp",
-    "img/ang/a2/verde-1.webp"
+    "img/ang/a2/laranja-1-d1c208af.webp",
+    "img/ang/a2/verde-1-964c57e9.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/a2/laranja-1.webp"
+     "img": "img/ang/a2/laranja-1-d1c208af.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/a2/verde-1.webp"
+     "img": "img/ang/a2/verde-1-964c57e9.webp"
     }
    ],
    "giro": true
@@ -99,17 +99,17 @@
     "comprimento": 36
    },
    "imgs": [
-    "img/ang/a4/laranja-1.webp",
-    "img/ang/a4/verde-1.webp"
+    "img/ang/a4/laranja-1-a5952ef3.webp",
+    "img/ang/a4/verde-1-8a7881a7.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/a4/laranja-1.webp"
+     "img": "img/ang/a4/laranja-1-a5952ef3.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/a4/verde-1.webp"
+     "img": "img/ang/a4/verde-1-8a7881a7.webp"
     }
    ],
    "giro": true
@@ -127,17 +127,17 @@
     "comprimento": 27
    },
    "imgs": [
-    "img/ang/a3/laranja-1.webp",
-    "img/ang/a3/verde-1.webp"
+    "img/ang/a3/laranja-1-57d24e42.webp",
+    "img/ang/a3/verde-1-f8003ab4.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/a3/laranja-1.webp"
+     "img": "img/ang/a3/laranja-1-57d24e42.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/a3/verde-1.webp"
+     "img": "img/ang/a3/verde-1-f8003ab4.webp"
     }
    ],
    "giro": true
@@ -192,17 +192,17 @@
    "modelo": "A5",
    "preco": 2650,
    "imgs": [
-    "img/ang/a5/laranja-1.webp",
-    "img/ang/a5/verde-1.webp"
+    "img/ang/a5/laranja-1-6bf8c801.webp",
+    "img/ang/a5/verde-1-502fb2bd.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/a5/laranja-1.webp"
+     "img": "img/ang/a5/laranja-1-6bf8c801.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/a5/verde-1.webp"
+     "img": "img/ang/a5/verde-1-502fb2bd.webp"
     }
    ],
    "giro": true
@@ -214,17 +214,17 @@
    "nome": "Guilhotina",
    "preco": 145,
    "imgs": [
-    "img/ang/guilhotina/laranja-1.webp",
-    "img/ang/guilhotina/verde-1.webp"
+    "img/ang/guilhotina/laranja-1-265e3233.webp",
+    "img/ang/guilhotina/verde-1-9bff30cb.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/guilhotina/laranja-1.webp"
+     "img": "img/ang/guilhotina/laranja-1-265e3233.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/guilhotina/verde-1.webp"
+     "img": "img/ang/guilhotina/verde-1-9bff30cb.webp"
     }
    ],
    "giro": true
@@ -257,17 +257,17 @@
    "nome": "Tirador de Folga",
    "preco": 190,
    "imgs": [
-    "img/ang/tirador-folga/laranja-1.webp",
-    "img/ang/tirador-folga/verde-1.webp"
+    "img/ang/tirador-folga/laranja-1-da0e6f97.webp",
+    "img/ang/tirador-folga/verde-1-aff2f2f5.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/tirador-folga/laranja-1.webp"
+     "img": "img/ang/tirador-folga/laranja-1-da0e6f97.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/tirador-folga/verde-1.webp"
+     "img": "img/ang/tirador-folga/verde-1-aff2f2f5.webp"
     }
    ],
    "giro": true
@@ -279,17 +279,17 @@
    "nome": "Tirador de Folga 3x1",
    "preco": 290,
    "imgs": [
-    "img/ang/tirador-folga-3x1/laranja-1.webp",
-    "img/ang/tirador-folga-3x1/verde-1.webp"
+    "img/ang/tirador-folga-3x1/laranja-1-31ef577f.webp",
+    "img/ang/tirador-folga-3x1/verde-1-b190c3ae.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/tirador-folga-3x1/laranja-1.webp"
+     "img": "img/ang/tirador-folga-3x1/laranja-1-31ef577f.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/tirador-folga-3x1/verde-1.webp"
+     "img": "img/ang/tirador-folga-3x1/verde-1-b190c3ae.webp"
     }
    ],
    "giro": true
@@ -332,8 +332,8 @@
    "nome": "Dressador com Lima",
    "preco": 290,
    "imgs": [
-    "img/ang/dressador-lima/preto-1.webp",
-    "img/ang/dressador-lima/preto-2.webp"
+    "img/ang/dressador-lima/preto-1-d96a8b4e.webp",
+    "img/ang/dressador-lima/preto-2-d442e6cc.webp"
    ],
    "giro": true
   },
@@ -345,8 +345,8 @@
    "preco": 370,
    "destaque": "Parte de cima e de baixo",
    "imgs": [
-    "img/ang/dressador-d91/preto-1.webp",
-    "img/ang/dressador-d91/preto-2.webp"
+    "img/ang/dressador-d91/preto-1-f35bf699.webp",
+    "img/ang/dressador-d91/preto-2-95da3646.webp"
    ],
    "giro": true
   },
@@ -411,8 +411,8 @@
    "nome": "Balanceador de Rebolo",
    "preco": 430,
    "imgs": [
-    "img/ang/balanceador/preto-1.webp",
-    "img/ang/balanceador/preto-2.webp"
+    "img/ang/balanceador/preto-1-fe1d4ea1.webp",
+    "img/ang/balanceador/preto-2-7638f787.webp"
    ],
    "giro": true
   },
@@ -424,8 +424,8 @@
    "preco": 995,
    "servePara": "Modelo A1",
    "imgs": [
-    "img/ang/eixo-mancal-a1/laranja-1.webp",
-    "img/ang/eixo-mancal-a1/laranja-2.webp"
+    "img/ang/eixo-mancal-a1/laranja-1-bdb85a85.webp",
+    "img/ang/eixo-mancal-a1/laranja-2-50302cdd.webp"
    ],
    "giro": true
   },
@@ -437,8 +437,8 @@
    "preco": 895,
    "servePara": "Modelo A2",
    "imgs": [
-    "img/ang/eixo-mancal-a2/laranja-1.webp",
-    "img/ang/eixo-mancal-a2/laranja-2.webp"
+    "img/ang/eixo-mancal-a2/laranja-1-d085ec0f.webp",
+    "img/ang/eixo-mancal-a2/laranja-2-852a21f4.webp"
    ],
    "giro": true
   },
@@ -493,17 +493,17 @@
    "nome": "Braço Articulado Afiação de Tesouras",
    "preco": 760,
    "imgs": [
-    "img/ang/braco-articulado/laranja-1.webp",
-    "img/ang/braco-articulado/verde-1.webp"
+    "img/ang/braco-articulado/laranja-1-68c26b9a.webp",
+    "img/ang/braco-articulado/verde-1-520d0c68.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/ang/braco-articulado/laranja-1.webp"
+     "img": "img/ang/braco-articulado/laranja-1-68c26b9a.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/braco-articulado/verde-1.webp"
+     "img": "img/ang/braco-articulado/verde-1-520d0c68.webp"
     }
    ],
    "giro": true
@@ -515,8 +515,8 @@
    "nome": "Bloquinho do Dressador",
    "preco": 190,
    "imgs": [
-    "img/ang/bloquinho-dressador/preto-1.webp",
-    "img/ang/bloquinho-dressador/preto-2.webp"
+    "img/ang/bloquinho-dressador/preto-1-ae07545d.webp",
+    "img/ang/bloquinho-dressador/preto-2-03691ca8.webp"
    ],
    "giro": true
   },

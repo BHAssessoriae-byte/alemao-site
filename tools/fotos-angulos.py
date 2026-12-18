@@ -4,7 +4,7 @@ Lê as fotos originais (PNG com fundo transparente, nomes alemao-NNNN-cor.png), 
 avermelhado e grava WebP leves em public/catalogo/img/ang/<produto>/<cor>-<n>.webp, conforme tools/fotos-angulos.json.
 Uso: python3 tools/fotos-angulos.py <pasta-com-os-png>
 """
-import json, sys, os, glob
+import json, sys, os, glob, hashlib
 import numpy as np, cv2
 from PIL import Image
 
@@ -85,18 +85,14 @@ def processa(png, destino, cor):
 
 def atualiza_dados(cfg):
     """Grava giro.json (lista do visualizador) e põe a 1ª foto de cada cor como foto principal no produtos.json."""
-    import hashlib
     giro = {}
+    def foto(pid, cor, i):
+        a = glob.glob(os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid, f'{cor}-{i}-*.webp'))
+        return f'img/ang/{pid}/{os.path.basename(a[0])}' if a else None
     for pid, cores in cfg['produtos'].items():
         giro[pid] = {}
         for cor, nums in cores.items():
-            urls = []
-            for i in range(1, len(nums) + 1):
-                rel = f'img/ang/{pid}/{cor}-{i}.webp'
-                arq = os.path.join(RAIZ, 'public', 'catalogo', rel)
-                if not os.path.exists(arq): continue
-                v = hashlib.md5(open(arq, 'rb').read()).hexdigest()[:8]
-                urls.append(f'/catalogo/{rel}?v={v}')
+            urls = [f'/catalogo/{r}' for r in (foto(pid, cor, i) for i in range(1, len(nums) + 1)) if r]
             if urls: giro[pid][cor] = urls
     with open(os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', 'giro.json'), 'w', encoding='utf8') as f:
         json.dump(giro, f, ensure_ascii=False, separators=(',', ':'))
@@ -109,11 +105,11 @@ def atualiza_dados(cfg):
         if p.get('cores'):
             for c in p['cores']:
                 k = c['nome'].lower()
-                if k in g: c['img'] = f'img/ang/{p["id"]}/{k}-1.webp'
+                if k in g and foto(p['id'], k, 1): c['img'] = foto(p['id'], k, 1)
             p['imgs'] = [c['img'] for c in p['cores']]
         else:
             k = next(iter(g))
-            p['imgs'] = [f'img/ang/{p["id"]}/{k}-{i}.webp' for i in range(1, len(g[k]) + 1)][:2]
+            p['imgs'] = [r for r in (foto(p['id'], k, i) for i in range(1, len(g[k]) + 1)) if r][:2]
     with open(pj, 'w', encoding='utf8') as f:
         json.dump(D, f, ensure_ascii=False, indent=1); f.write('\n')
     print('giro.json e produtos.json atualizados:', ', '.join(giro))
@@ -128,8 +124,13 @@ def main():
                 acha = lambda k: (glob.glob(os.path.join(origem, f'alemao-{k}-{cor}.png')) or sorted(glob.glob(os.path.join(origem, f'alemao-{k}-*.png'))) or [None])[0]
                 fontes = [acha(k) for k in n.split('+')]          # "1611+1616" = duas peças na mesma foto
                 if None in fontes: print('FALTA', pid, cor, n); continue
-                dest = os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid, f'{cor}-{i}.webp')
-                info = processa(fontes if len(fontes) > 1 else fontes[0], dest, cor)
+                pasta = os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid)
+                for velho in glob.glob(os.path.join(pasta, f'{cor}-{i}-*.webp')) + glob.glob(os.path.join(pasta, f'{cor}-{i}.webp')): os.remove(velho)
+                tmp = os.path.join(pasta, f'{cor}-{i}.tmp.webp')
+                info = processa(fontes if len(fontes) > 1 else fontes[0], tmp, cor)
+                # o nome leva a "impressão digital" da foto: foto nova = endereço novo (o navegador não mostra a antiga do cache)
+                h = hashlib.md5(open(tmp, 'rb').read()).hexdigest()[:8]
+                dest = os.path.join(pasta, f'{cor}-{i}-{h}.webp'); os.replace(tmp, dest)
                 print(f'{pid}/{cor}-{i}.webp ← {n}{info} {os.path.getsize(dest)//1024} KB', flush=True)
     atualiza_dados(cfg)
 
