@@ -1,5 +1,5 @@
 {
-  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro; a 1ª é sempre a de FRENTE (regra do Bruno, 18/12). Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js && python3 tools/wa-imagens.py. Numeração das máquinas no Drive (Bruno, 18/12): 1555-1559 A1 · 1560-1564 A4 · 1565-1569 A2 (top, controle de velocidade) · 1570-1574 A3 compacta · 1575-1579 A5. 1578 (motor aberto, pasta 'Conferir antes de publicar') fora até o OK. Regras do Bruno (18/12): Eixo Mancal sem Rebolo com Balanceador (R$ 995) = kit completo, fotos combinadas 1611+1616 e 1611+1617. Eixo Mancal Simples (R$ 895) = 1ª foto o kit completo (1611); as outras (1604-1609, 1606+1607) sempre com as peças do kit junto (correia, polia, parafusos, saquinho) — '*kit' cola as peças recortadas da 1611. Balanceador de Rebolo (R$ 430) = kit 1617 até 1610. 'A+B' = duas fotos juntas numa imagem. Lote 2 (18/12, mapeamento sugerido e aprovado pelo Bruno): TF1 = 1666 + cintas/lixas 1667 juntas; 1643-1646 alinhador; 1647-1652 rampas (1647-1650 de fio, 1651-1652 laminação: A CONFIRMAR a divisão); 1654 + suporte com iluminação 1638-1642 = kit rampa completo; 1656-1658 kit simples; 1659-1660 jig de faca; 1633-1637 motor (pasta 'conferir tensão'); 1629-1632 polia do motor; 1623-1626 flange centralizadora e 1627-1628 balanceadora (A CONFIRMAR). TF2 sem foto nova. 1655 (pasta 'Conferir') fora. TF1 (18/12): frente 1663 com as lixas 1667 junto, lateral 1664, traseira 1665, 1666.",
+  "_leia": "Fotos em vários ângulos (giro 360°). Cada produto: cor → números das fotos (alemao-NNNN-cor.png), na ordem do giro; a 1ª é sempre a de FRENTE (regra do Bruno, 18/12). Gerar: python3 tools/fotos-angulos.py <pasta-dos-png> && node tools/atualizar.js && python3 tools/wa-imagens.py. Numeração das máquinas no Drive (Bruno, 18/12): 1555-1559 A1 · 1560-1564 A4 · 1565-1569 A2 (top, controle de velocidade) · 1570-1574 A3 compacta · 1575-1579 A5. 1578 (motor aberto, pasta 'Conferir antes de publicar') fora até o OK. Regras do Bruno (18/12): Eixo Mancal sem Rebolo com Balanceador (R$ 995) = kit completo, fotos combinadas 1611+1616 e 1611+1617. Eixo Mancal Simples (R$ 895) = 1ª foto o kit completo (1611); as outras (1604-1609, 1606+1607) sempre com as peças do kit junto (correia, polia, parafusos, saquinho) — '*kit' cola as peças recortadas da 1611. Balanceador de Rebolo (R$ 430) = kit 1617 até 1610. 'A+B' = duas fotos juntas numa imagem. Lote 2 (18/12, mapeamento sugerido e aprovado pelo Bruno): TF1 = 1666 + cintas/lixas 1667 juntas; 1643-1646 alinhador; 1647-1652 rampas (1647-1650 de fio, 1651-1652 laminação: A CONFIRMAR a divisão); 1654 + suporte com iluminação 1638-1642 = kit rampa completo; 1656-1658 kit simples; 1659-1660 jig de faca; 1633-1637 motor (pasta 'conferir tensão'); 1629-1632 polia do motor; 1623-1626 flange centralizadora e 1627-1628 balanceadora (A CONFIRMAR). TF2 sem foto nova. 1655 (pasta 'Conferir') fora. TF1 (18/12): frente 1663 com as lixas 1667 junto, lateral 1664, traseira 1665, 1666. TF2 (22/12): 1699 = foto do conjunto (máquina + acessório) feita pelo Bruno; 'A/B%85' põe o acessório 1706 deitado embaixo da máquina, com largura 0,85 × altura da máquina (medido no conjunto). Bloquinho (22/12): 1707 frente, 1708 lateral, 1709 traseira, 1710 em cima, 1711 embaixo.",
   "produtos": {
     "a1": {
       "laranja": [
@@ -139,8 +139,11 @@
     },
     "bloquinho-dressador": {
       "preto": [
-        "1586",
-        "1589"
+        "1707",
+        "1708",
+        "1709",
+        "1710",
+        "1711"
       ]
     },
     "dressador-d91": {
@@ -202,6 +205,24 @@
         "1664",
         "1665",
         "1666"
+      ]
+    },
+    "tf2": {
+      "laranja": [
+        "1699",
+        "1701/1706%85",
+        "1702/1706%85",
+        "1703/1706%85",
+        "1704/1706%85",
+        "1705"
+      ],
+      "verde": [
+        "1699",
+        "1701/1706%85",
+        "1702/1706%85",
+        "1703/1706%85",
+        "1704/1706%85",
+        "1705"
       ]
     },
     "alinhador": {

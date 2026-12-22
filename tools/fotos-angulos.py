@@ -127,6 +127,17 @@ def com_kit(img, origem, altura_mancal=None):
     tela.paste(faixa, ((W - fw) // 2, img.height + vao), faixa)
     return tela
 
+def embaixo(img, peca, fator):
+    """"A/B%85": a peça B deitada embaixo da máquina A, sem encostar.
+    A largura de B é fator × altura de A (TF2: 0,85, medido na foto do conjunto feita pelo Bruno, onde os dois estão na mesma foto)."""
+    w = round(img.height * fator); peca = peca.resize((w, round(peca.height * w / peca.width)), Image.LANCZOS)
+    vao = round(img.height * 0.04)
+    W = max(img.width, peca.width); H = img.height + vao + peca.height
+    tela = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    tela.paste(img, ((W - img.width) // 2, 0), img)
+    tela.paste(peca, ((W - peca.width) // 2, img.height + vao), peca)
+    return tela
+
 def recorta(png, cor):
     im = cv2.imread(png, cv2.IMREAD_UNCHANGED)
     if im.shape[2] == 3: im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
@@ -209,7 +220,18 @@ def main():
         for cor, nums in cores.items():
             for i, n in enumerate(nums, 1):
                 acha = lambda k: (glob.glob(os.path.join(origem, f'alemao-{k}-{cor}.png')) or sorted(glob.glob(os.path.join(origem, f'alemao-{k}-*.png'))) or [None])[0]
-                kit = n.endswith('*kit')                          # "1604*kit" = foto do mancal + peças soltas do kit (correia, polia, parafusos, saquinho)
+                if '/' in n:                                             # "1702/1706%85" = máquina com o acessório embaixo
+                    a, b = n.split('/'); fb = int(b.split('%')[1]) / 100 if '%' in b else 0.85
+                    fa, fb_png = acha(a), acha(b.split('%')[0])
+                    if None in (fa, fb_png): print('FALTA', pid, cor, n); continue
+                    pasta = os.path.join(RAIZ, 'public', 'catalogo', 'img', 'ang', pid)
+                    for velho in glob.glob(os.path.join(pasta, f'{cor}-{i}-*.webp')): os.remove(velho)
+                    tmp = os.path.join(pasta, f'{cor}-{i}.tmp.webp')
+                    salva_quadrado(embaixo(recorta(fa, cor), recorta(fb_png, cor), fb), tmp)
+                    h = hashlib.md5(open(tmp, 'rb').read()).hexdigest()[:8]
+                    dest = os.path.join(pasta, f'{cor}-{i}-{h}.webp'); os.replace(tmp, dest)
+                    print(f'{pid}/{cor}-{i}.webp ← {n} (com o acessório) {os.path.getsize(dest)//1024} KB', flush=True); continue
+                kit = n.endswith('*kit')                         # "1604*kit" = foto do mancal + peças soltas do kit (correia, polia, parafusos, saquinho)
                 partes = n.replace('*kit', '').split('+')                 # "1611+1616" = duas peças na mesma foto
                 fontes = [acha(k.split('%')[0]) for k in partes]
                 fat = [int(k.split('%')[1]) / 100 if '%' in k else 1.0 for k in partes]

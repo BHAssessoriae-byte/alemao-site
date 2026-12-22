@@ -173,18 +173,20 @@
    "modelo": "TF2",
    "preco": 1980,
    "imgs": [
-    "img/p05-1.webp"
+    "img/ang/tf2/laranja-1-97dde987.webp",
+    "img/ang/tf2/verde-1-a0d57477.webp"
    ],
    "cores": [
     {
      "nome": "Laranja",
-     "img": "img/p05-1.webp"
+     "img": "img/ang/tf2/laranja-1-97dde987.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/p05-1-verde.webp"
+     "img": "img/ang/tf2/verde-1-a0d57477.webp"
     }
-   ]
+   ],
+   "giro": true
   },
   {
    "id": "a5",
@@ -525,8 +527,8 @@
    "nome": "Bloquinho do Dressador",
    "preco": 190,
    "imgs": [
-    "img/ang/bloquinho-dressador/preto-1-ae07545d.webp",
-    "img/ang/bloquinho-dressador/preto-2-03691ca8.webp"
+    "img/ang/bloquinho-dressador/preto-1-29736797.webp",
+    "img/ang/bloquinho-dressador/preto-2-ed5e92ab.webp"
    ],
    "giro": true
   },
