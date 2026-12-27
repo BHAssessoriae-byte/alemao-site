@@ -251,6 +251,7 @@ for (const entry of corpo.entry || []) {
 
       // aviso de fora do horário (no máximo 1 vez a cada 6 h)
       const fechado = !aberto();
+      let pdfForaEnviado = false;
       if (fechado && (!c.avisoFora || agora - c.avisoFora > CFG.avisoForaHoras * 3600e3)) {
         c.avisoFora = agora;
         const fer = feriado();
@@ -258,6 +259,11 @@ for (const entry of corpo.entry || []) {
           (fer ? `Hoje é feriado (${fer}) e não estamos disponíveis.` : 'No momento não estamos disponíveis.') +
           `\n🕗 Nosso horário de atendimento é ${CFG.horarioTexto}. Voltamos ${proximaAbertura()}.` +
           `\n\nEnquanto isso, entre no nosso site e veja as novidades em máquinas e equipamentos:\n🌐 ${CFG.site}`));
+        // pedido do Bruno (27/12): fora do horário já manda o catálogo em PDF, para o cliente escolher o produto
+        // enquanto a loja está fechada; a equipe responde quando abrir
+        envia(phoneId, documento(de, CFG.catalogoPdf, 'Catalogo Alemao Afiacao.pdf',
+          '📘 Nosso catálogo completo. Dê uma olhada e escolha o produto que você quer: assim que abrirmos, respondemos você.'));
+        pdfForaEnviado = true;
       }
 
       // decide a resposta
@@ -280,7 +286,7 @@ for (const entry of corpo.entry || []) {
         if (id === 'saudacao') {
           envia(phoneId, menu(de, `${saudacao()}${nome ? ', ' + nome : ''}! 👋 Aqui é o assistente da *${CFG.empresa}*.`));
         } else if (id === 'menu_catalogo') {
-          envia(phoneId, documento(de, CFG.catalogoPdf, 'Catalogo Alemao Afiacao.pdf', 'Catálogo completo da Alemão Afiação 📘'));
+          if (!pdfForaEnviado) envia(phoneId, documento(de, CFG.catalogoPdf, 'Catalogo Alemao Afiacao.pdf', 'Catálogo completo da Alemão Afiação 📘'));
           envia(phoneId, botoes(de, `Se preferir, veja o catálogo no site, com fotos e botão de pedido:\n${CFG.catalogoSite}`,
             [['menu_maquinas', 'Escolher máquina'], ['menu_vendedor', 'Falar c/ vendedor']]));
         } else if (id === 'faq_pagamento') {
