@@ -377,17 +377,17 @@
    "preco": 260,
    "destaque": "Regulable",
    "imgs": [
-    "img/ang/rampa-laminacao/laranja-1-da2da2a0.webp",
-    "img/ang/rampa-laminacao/verde-1-3e56dd3a.webp"
+    "img/ang/rampa-laminacao/laranja-1-1c534fbf.webp",
+    "img/ang/rampa-laminacao/verde-1-24023670.webp"
    ],
    "cores": [
     {
      "nome": "Naranja",
-     "img": "img/ang/rampa-laminacao/laranja-1-da2da2a0.webp"
+     "img": "img/ang/rampa-laminacao/laranja-1-1c534fbf.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/rampa-laminacao/verde-1-3e56dd3a.webp"
+     "img": "img/ang/rampa-laminacao/verde-1-24023670.webp"
     }
    ],
    "giro": true
@@ -399,17 +399,17 @@
    "nome": "Rampa de Filo",
    "preco": 260,
    "imgs": [
-    "img/ang/rampa-fio/laranja-1-1c534fbf.webp",
-    "img/ang/rampa-fio/verde-1-24023670.webp"
+    "img/ang/rampa-fio/laranja-1-53253ac3.webp",
+    "img/ang/rampa-fio/verde-1-bbc1a244.webp"
    ],
    "cores": [
     {
      "nome": "Naranja",
-     "img": "img/ang/rampa-fio/laranja-1-1c534fbf.webp"
+     "img": "img/ang/rampa-fio/laranja-1-53253ac3.webp"
     },
     {
      "nome": "Verde",
-     "img": "img/ang/rampa-fio/verde-1-24023670.webp"
+     "img": "img/ang/rampa-fio/verde-1-bbc1a244.webp"
     }
    ],
    "giro": true
