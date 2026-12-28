@@ -262,7 +262,10 @@ for (const entry of corpo.entry || []) {
         // pedido do Bruno (27/12): fora do horário já manda o catálogo em PDF, para o cliente escolher o produto
         // enquanto a loja está fechada; a equipe responde quando abrir
         envia(phoneId, documento(de, CFG.catalogoPdf, 'Catalogo Alemao Afiacao.pdf',
-          '📘 Nosso catálogo completo. Dê uma olhada e escolha o produto que você quer: assim que abrirmos, respondemos você.'));
+          `📘 Nosso catálogo completo. Dê uma olhada e escolha o produto que você quer: assim que abrirmos, respondemos você.` +
+          `\n\n🔒 Agora estamos fechados${fer ? ` (feriado: ${fer})` : ''}.` +
+          `\n🕗 Horário de atendimento: ${CFG.horarioTexto}.` +
+          `\n✅ Voltamos ${proximaAbertura()}.`));
         pdfForaEnviado = true;
       }
 
