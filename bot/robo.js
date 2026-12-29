@@ -20,6 +20,7 @@ const CFG = {
   fuso: 'America/Sao_Paulo',
   pausaHoras: 12,       // depois de passar para o vendedor, o robô fica calado por este tempo
   avisoForaHoras: 6,    // aviso de "fora do horário" no máximo 1 vez a cada 6 h por cliente
+  retomaSaudacaoHoras: 2, // em pausa: se o cliente mandar só um "oi" e o atendente não responde há 2 h, o robô volta e cumprimenta (pedido do Bruno, 29/12)
   graph: 'https://graph.facebook.com/v25.0',
   // Feriados: fecha nos feriados nacionais (lei). Os itens abaixo estão A CONFIRMAR com a Alemão;
   // para fechar neles, coloque aqui: 'MM-DD' fixos (ex.: '07-09' Revolução Constitucionalista/SP, '08-08' aniversário de Votuporanga)
@@ -197,6 +198,8 @@ async function carregaProdutos() {
 }
 const this_ = this;
 
+const SAUDACAO_RE = /^(menu|inicio|oi+|ola|opa|e ai|bom dia|boa tarde|boa noite|hello|hi|hola|buenas)\b/;
+
 for (const entry of corpo.entry || []) {
   for (const ch of entry.changes || []) {
     const v = ch.value || {};
@@ -243,9 +246,12 @@ for (const entry of corpo.entry || []) {
       else if (m.type === 'interactive') id = (m.interactive.button_reply || m.interactive.list_reply || {}).id || '';
       else if (m.type === 'button') txt = norm(m.button.text);
 
-      // em pausa (vendedor atendendo): só volta se o cliente pedir o menu
+      // em pausa (vendedor atendendo): só volta se o cliente pedir o menu,
+      // ou se mandar só um cumprimento ("oi", "bom dia"...) e o atendente não responde há mais de 2 h (pedido do Bruno, 29/12)
       if (c.pausaAte && agora < c.pausaAte) {
-        if (txt === 'menu' || txt === 'robo') { delete c.pausaAte; }
+        const soCumprimento = txt.length <= 30 && SAUDACAO_RE.test(txt);
+        const atendenteSumiu = agora - Math.max(c.vendedorEm || 0, c.transferido || 0) > CFG.retomaSaudacaoHoras * 3600e3;
+        if (txt === 'menu' || txt === 'robo' || (soCumprimento && atendenteSumiu)) { delete c.pausaAte; }
         else { continue; }                                  // calado: o vendedor vê como nova
       }
 
@@ -271,7 +277,7 @@ for (const entry of corpo.entry || []) {
 
       // decide a resposta
       if (!id) {
-        if (/^(menu|inicio|oi+|ola|opa|e ai|bom dia|boa tarde|boa noite|hello|hi|hola|buenas)\b/.test(txt) || m.type === 'button') id = 'saudacao';
+        if (SAUDACAO_RE.test(txt) || m.type === 'button') id = 'saudacao';
         else if (/catalog|pdf/.test(txt)) id = 'menu_catalogo';
         else if (/video|tutorial|youtube/.test(txt)) id = 'menu_videos';
         else if (/horario|que horas|\babre|fecha|funcionamento|aberto/.test(txt)) id = 'menu_horario';
